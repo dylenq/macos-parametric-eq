@@ -1,20 +1,27 @@
-# EQ for macOS
+# EQ
 
-> EQ is a free, open-source (GPL-3.0) system-wide parametric equalizer for macOS 14.2 or later. It applies an EQ to all audio the Mac plays using the Core Audio process tap API, so no virtual audio driver, BlackHole or kernel extension is needed. Current version 0.6.0. Universal build, developed on Apple silicon; the Intel half is untested. The app is not notarized by Apple. It makes no network connections.
+> EQ is a free, open-source (GPL-3.0) system-wide parametric equalizer for macOS 14.2 or later. It applies an EQ to all audio the Mac plays using the Core Audio process tap API, so no virtual audio driver, BlackHole or kernel extension is needed. It has up to 16 parametric bands, a graphic mode, AutoEq and Equalizer APO ParametricEQ.txt import, a separate curve for each output device, a frequency sweep and volume-matched A/B comparison.
 
-Key features: up to 16 parametric bands (20 Hz to 20 kHz, plus or minus 24 dB, adjustable Q); peak, low shelf, high shelf, low pass and high pass filters; graphic mode with 5, 10, 15 or 31 sliders; bass, treble and balance; built-in and custom presets; AutoEq and Equalizer APO ParametricEQ.txt import; a separate curve for each output device; frequency sweep with peak marking; volume-matched A/B; clip-protection limiter; menu bar control.
+Current version 0.6.0. Requires macOS 14.2 or later. Universal build, developed on Apple silicon; the Intel half is untested. The app is not notarized by Apple. It makes no network connections. There is no per-app volume or per-app EQ: one curve applies to everything on the current output.
 
-Not included: per-app volume or per-app EQ.
+Features: up to 16 parametric bands (20 Hz to 20 kHz, plus or minus 24 dB, adjustable Q); peak, low shelf, high shelf, low pass and high pass filters; graphic mode with 5, 10, 15 or 31 sliders; bass, treble and balance; built-in and custom presets; clip-protection limiter; menu bar control.
 
-## Pages
-- [Home](https://dylenq.github.io/macos-parametric-eq/): overview, features, install and FAQ
-- [How to use AutoEq on a Mac](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/): import an AutoEq headphone correction
-- [Headphone and AirPods equalizer for Mac](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/): per-output curves, bass, treble, presets
-- [Mac equalizer without BlackHole](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/): how the process tap works and its limits
-- [Frequency sweep guide](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/): find and cut resonances
-- [eqMac alternatives compared](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/): neutral, sourced comparison
+## Docs
 
-## Links
-- [Download](https://github.com/dylenq/macos-parametric-eq/releases/latest)
-- [Source code](https://github.com/dylenq/macos-parametric-eq)
-- [License](https://www.gnu.org/licenses/gpl-3.0.html)
+- [Home](https://dylenq.github.io/macos-parametric-eq/index.html.md): overview, features, install and FAQ
+- [How to use AutoEq on a Mac](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/index.html.md): import an AutoEq headphone correction
+- [Headphone and AirPods equalizer for Mac](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/index.html.md): per-output curves, bass, treble, presets
+- [Mac equalizer without BlackHole](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/index.html.md): how the process tap works and its limits
+- [Frequency sweep guide](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/index.html.md): find and cut resonances
+
+## Project
+
+- [Download](https://github.com/dylenq/macos-parametric-eq/releases/latest): latest release, EQ.zip
+- [Source code](https://github.com/dylenq/macos-parametric-eq): GitHub repository
+- [README](https://raw.githubusercontent.com/dylenq/macos-parametric-eq/main/README.md): install, usage, build and release notes in Markdown
+- [License](https://www.gnu.org/licenses/gpl-3.0.html): GPL-3.0
+
+## Optional
+
+- [Full documentation in one file](https://dylenq.github.io/macos-parametric-eq/llms-full.txt): every page above as Markdown
+- [eqMac alternatives compared](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/index.html.md): neutral, sourced comparison of Mac equalizers

@@ -284,6 +284,7 @@ src/dsp/              biquads, the smoothed filter chain and limiter, the graphi
 src/ui/               the window: top bar, curve, band list, sliders, preset sheets, theme
 src/menu.rs, tray.rs  the menu bar and the menu bar item
 scripts/bundle.sh     builds, signs, notarizes and zips the app
+scripts/site-extras.py  generates the site's Markdown mirrors, llms-full.txt and sitemap
 bundle/               Info.plist, entitlements and icons
 docs/                 the website, served by GitHub Pages
 ```
@@ -291,7 +292,8 @@ docs/                 the website, served by GitHub Pages
 ## Releasing
 
 1. Set the version in `Cargo.toml` and in `bundle/Info.plist` (`CFBundleShortVersionString`,
-   and raise `CFBundleVersion`), and on the website in `docs/index.html` (the visible version and `softwareVersion`), `docs/llms.txt`, and the `lastmod` dates in `docs/sitemap.xml`.
+   and raise `CFBundleVersion`), and on the website in `docs/index.html` (the visible version and `softwareVersion`), and `docs/llms.txt` (a hand edit).
+   After changing the site, run `python3 scripts/site-extras.py`: it regenerates the Markdown mirrors, `docs/llms-full.txt` and the `docs/sitemap.xml` `lastmod` dates, and checks `docs/llms.txt`.
 2. Commit, then tag and push the tag: `git tag v0.6.0 && git push origin v0.6.0`.
 3. The [release workflow](.github/workflows/release.yml) checks that the tag matches both
    versions, builds `EQ.zip`, and attaches it with its checksum to a draft release, to

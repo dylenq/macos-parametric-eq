@@ -1,0 +1,527 @@
+# EQ
+
+> EQ is a free, open-source (GPL-3.0) system-wide parametric equalizer for macOS 14.2 or later. It applies an EQ to all audio the Mac plays using the Core Audio process tap API, so no virtual audio driver, BlackHole or kernel extension is needed. It has up to 16 parametric bands, a graphic mode, AutoEq and Equalizer APO ParametricEQ.txt import, a separate curve for each output device, a frequency sweep and volume-matched A/B comparison.
+
+Current version 0.6.0. Requires macOS 14.2 or later. Universal build, developed on Apple silicon; the Intel half is untested. The app is not notarized by Apple. It makes no network connections. There is no per-app volume or per-app EQ: one curve applies to everything on the current output.
+
+Features: up to 16 parametric bands (20 Hz to 20 kHz, plus or minus 24 dB, adjustable Q); peak, low shelf, high shelf, low pass and high pass filters; graphic mode with 5, 10, 15 or 31 sliders; bass, treble and balance; built-in and custom presets; clip-protection limiter; menu bar control.
+
+---
+
+# The free system-wide parametric equalizer for Mac
+
+> EQ is a free, open-source system-wide equalizer for Mac. Parametric EQ for all audio, AutoEq headphone import, no BlackHole or driver needed. macOS 14.2+.
+
+Source: https://dylenq.github.io/macos-parametric-eq/
+
+A free, open-source EQ for every sound your Mac plays: music, browsers, games and calls. No audio driver, no kernel extension, no account.
+
+[Download for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
+
+Version 0.6.0 · macOS 14.2 or later · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+
+![EQ for macOS showing a frequency response curve with five draggable bands, a preset menu, a preamp slider, a band list and bass, treble and balance controls](https://dylenq.github.io/macos-parametric-eq/screenshot-light.png)
+
+EQ is a Mac equalizer that applies a parametric EQ to all system audio, on speakers or headphones. Shape the sound by dragging points on a frequency-response curve, the way you would in a studio EQ plugin, and hear the change immediately.
+
+Unlike most Mac equalizers it does not install a virtual audio device. It uses the Core Audio process tap API Apple added in macOS 14.2, so there is nothing to uninstall and your output device and volume keys keep working as usual. [See how it works](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/).
+
+## Features
+
+### System-wide
+
+One EQ for everything the Mac plays, with no per-app setup.
+
+### Fully parametric
+
+Up to 16 bands, each with its own frequency (20 Hz to 20 kHz), gain (±24 dB) and Q.
+
+### Five filter types
+
+Peak, low shelf, high shelf, low pass and high pass.
+
+### Graphic mode too
+
+5, 10, 15 or 31 sliders at the standard frequencies, joined by a smooth curve.
+
+### Frequency sweep
+
+Play a sine sweep through the EQ, press Space where your speakers or headphones ring, and turn the mark into a cut.
+
+### Volume-matched A/B
+
+Compare before and after a change at the same loudness, so louder never fools your ears.
+
+### Bass, treble and balance
+
+Tone shelves at 100 Hz and 10 kHz and a left/right balance, in both modes.
+
+### Presets
+
+Flat, Bass, Treble and Vocal built in, and your own saved by name. Applying one can be undone.
+
+### AutoEq headphone presets
+
+Import a headphone correction from AutoEq, or any Equalizer APO ParametricEQ.txt file.
+
+### A curve for each output
+
+Speakers and headphones each remember their own EQ and get it back when you switch.
+
+### Clip protection
+
+A built-in limiter keeps heavy boosts from distorting. On by default.
+
+### Lives in the menu bar
+
+Close the window and the EQ keeps running. Switch presets or bypass from the menu bar, and open at login.
+
+### Private
+
+Audio is processed on your Mac and never leaves it. The app makes no network connections.
+
+### Native feel
+
+Light and dark appearance, your accent color, undo and redo, and a full menu bar.
+
+## Guides
+
+### [How to use AutoEq on a Mac](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/)
+
+Get a headphone correction and apply it to all system audio.
+
+### [Headphone and AirPods EQ](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/)
+
+One curve per output, bass, treble and presets.
+
+### [No BlackHole, no driver](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/)
+
+How the macOS process tap replaces a virtual audio device.
+
+### [Find resonances with a sweep](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/)
+
+Hear where your headphones ring, then cut it.
+
+### [eqMac alternatives compared](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/)
+
+A neutral, sourced look at Mac equalizers.
+
+## Install
+
+1. Download `EQ.zip` from the [latest release](https://github.com/dylenq/macos-parametric-eq/releases/latest) and unzip it.
+2. Move `EQ.app` to Applications and open it.
+3. The app is not notarized by Apple, so macOS blocks the first launch. Open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway**.
+4. Allow system audio capture when macOS asks. If you hear nothing, enable EQ under **System Settings › Privacy & Security › Screen & System Audio Recording**.
+
+## Frequently asked questions
+
+### Do I need BlackHole, Soundflower or another virtual audio driver?
+
+No. EQ captures system audio with a Core Audio process tap, which is built into macOS 14.2 and later.
+
+### Is EQ free?
+
+Yes. EQ is free and open source under the GPL-3.0 license, with no account and no in-app purchases.
+
+### Which Macs does it run on?
+
+Any Mac on macOS 14.2 (Sonoma) or later. The download is a universal build; it is developed on Apple silicon and the Intel half has not been tested yet.
+
+### How do I use an AutoEq headphone profile on a Mac?
+
+Find your headphones on [autoeq.app](https://autoeq.app), choose “EqualizerAPO ParametricEq” and download the file. Import it with **Presets › Import…**, or drop it on the window. [Read the full guide](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/).
+
+### Why does macOS ask for permission to record audio?
+
+Reading system audio is what lets the app equalize it, and macOS guards that behind the “System Audio Recording” permission. Nothing is recorded or saved, and the app makes no network connections.
+
+### How do I uninstall it?
+
+Turn off **EQ › Open at Login** if you enabled it, quit the app and delete `EQ.app`. No drivers or background services are installed.
+
+---
+
+# How to use AutoEq on a Mac
+
+> Step-by-step: get an AutoEq headphone correction and apply it to all Mac audio with EQ, a free system-wide equalizer. No BlackHole or driver needed.
+
+Source: https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/
+
+AutoEq produces headphone correction settings, but it does not equalize anything itself. On macOS you need an equalizer that can load them. EQ imports them directly and applies them to every sound your Mac plays.
+
+Updated 21 November 2026 · Applies to EQ 0.6.0
+
+## What AutoEq is, and what it is not
+
+[AutoEq](https://github.com/jaakkopasanen/AutoEq) is a project that uses headphone measurements to generate correction settings for them. Its own description is that it produces settings for many kinds of equalizer apps but does not do the equalization itself. The corrected sound only exists once an equalizer on your computer applies those settings to what you play.
+
+On a Mac that usually raises a second problem: macOS does not include a general-purpose system-wide equalizer, and many third-party equalizers need a virtual audio device installed first. EQ avoids that by using the system audio capture API built into macOS 14.2 and later; see [how EQ works without BlackHole](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/).
+
+## Step by step
+
+1. **Find your headphones.** Open [autoeq.app](https://autoeq.app) and pick your headphone model and the measurement or target you want.
+2. **Choose the Equalizer APO format.** Choose “EqualizerAPO ParametricEq” as the equalizer app and download the `ParametricEQ.txt` file.
+3. **Import it into EQ.** In EQ, choose **Presets › Import…**, or drop the `.txt` file on the EQ window. It is saved as a preset.
+4. **Check the headroom.** Look at the headroom in the top bar. If the boosts reach past full scale, accept the suggested preamp. With clip protection on (the default), the limiter also turns the output down for a moment instead of distorting.
+5. **Compare with bypass.** Press ⌘B to switch the EQ off and on, or use Set A and ⌥⌘B for a volume-matched comparison, and listen for what changed.
+
+EQ reads up to 16 filters from the file. Peak, low shelf, high shelf, low pass and high pass filters are supported, with either Q or a bandwidth in octaves, and a `Preamp` line is applied as the preamp. Filters of any other type, or beyond the sixteenth, are skipped.
+
+Importing never replaces a preset you already have. If a preset with the same name exists, the new one gets a number.
+
+## Apply it to the right output
+
+EQ remembers a separate curve for each output, so your speakers and your headphones each keep their own settings and get them back when you switch. Make your headphones the current output before you apply the imported preset, so the correction lands on the output it was made for. If you would rather use one curve everywhere, turn off the per-output option under Equalizer.
+
+A preset keeps the whole sound: the mode, the bands or sliders, the preamp, and bass, treble and balance. Applying a preset can be undone with ⌘Z.
+
+## Adjust it after importing
+
+An imported correction is a starting point, not a verdict. In EQ it is an ordinary set of parametric bands: drag a point on the curve to change its frequency and gain, scroll over it to change Q, or type exact values in the band list. If a correction sounds too bright or too heavy for your taste, nudge the shelves or use the bass and treble controls rather than starting over, and save the result with **Save As…** (⇧⌘S).
+
+![EQ in graphic mode, with the built-in Vocal preset on ten sliders](https://dylenq.github.io/macos-parametric-eq/screenshot-graphic-light.png)
+
+## Other equalizers for the same files
+
+The `ParametricEQ.txt` format comes from Equalizer APO, a Windows equalizer, which is why AutoEq publishes it. EQ reads the same format on the Mac. If you are choosing between Mac equalizers, the [comparison page](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/) lists the main options.
+
+## Frequently asked questions
+
+### Does AutoEq work on a Mac?
+
+AutoEq itself only generates settings. On a Mac you load them into an equalizer that supports the format. EQ imports AutoEq ParametricEQ.txt files, and any Equalizer APO file in that style, as a preset.
+
+### Which AutoEq format should I download for EQ?
+
+Choose “EqualizerAPO ParametricEq” as the equalizer app and download the ParametricEQ.txt file.
+
+### Do I need BlackHole to use AutoEq on a Mac?
+
+Not with EQ. EQ captures system audio with a Core Audio process tap built into macOS 14.2 and later, so no virtual audio device is installed.
+
+### Why is my imported preset quieter than the original?
+
+AutoEq files usually include a negative preamp so boosts do not clip, and EQ applies it. The top bar shows the headroom and offers the preamp that just fits.
+
+Free, open source, no account. macOS 14.2 or later.
+
+[Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
+
+Version 0.6.0 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+
+## More from EQ
+
+- [Headphones](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/)
+- [No driver](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/)
+- [Frequency sweep](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/)
+- [Alternatives](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/)
+
+---
+
+# eqMac alternatives and other Mac equalizers compared
+
+> A neutral comparison of Mac equalizers and eqMac alternatives: price, EQ type and macOS support, with sources. Includes free, open-source and paid options.
+
+Source: https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/
+
+Several apps can equalize system audio on a Mac. This page lists what each one says about itself, with links, so you can pick the one that fits. It was written by the author of EQ, so read it with that in mind.
+
+Updated 21 November 2026 · Applies to EQ 0.6.0
+
+**How to read this page.** Everything below comes from each project's own page or repository as of 21 November 2026. Prices, versions and features change, so check the linked source before you decide. “See the page” or “see the docs” means we did not find the information there, not that the feature is absent.
+
+## The comparison
+
+| App | What it is | EQ | Price | macOS | Source |
+| --- | --- | --- | --- | --- | --- |
+| **EQ** (this site) | Free, open-source, system-wide equalizer in the menu bar. No virtual driver; it uses the macOS process tap. | Up to 16 parametric bands, five filter types, or 5/10/15/31 graphic sliders; AutoEq import; per-output curves | Free, GPL-3.0 | 14.2 or later | [GitHub](https://github.com/dylenq/macos-parametric-eq) |
+| **eqMac** | System audio processing with an EQ and an app volume mixer. | Basic (bass, mids, treble) and Advanced (10 bands) free; Expert EQ with unlimited bands is Pro | Basic is free; Pro is listed at $3/month, $30/year or $40 lifetime | 10.13 or later, Intel and Apple silicon | [eqmac.app](https://eqmac.app), [repo](https://github.com/bitgapp/eqMac) |
+| **SoundSource** (Rogue Amoeba) | Menu-bar audio control with per-app volume, routing, AirPlay and effects. | 10-band EQ, per app or system-wide; Audio Unit support; headphone EQ | Free limited trial; full version needs a purchased key | Recent macOS versions; see the page | [rogueamoeba.com](https://rogueamoeba.com/soundsource/) |
+| **Sound Control 3** (Static Z) | Per-app volume, effects, routing and hotkeys. | 10 or 31-band graphic EQ, with AutoEq headphone calibrations | Paid; the App Store version is a subscription | See the page | [staticz.com](https://staticz.com/soundcontrol/) |
+| **Boom 3D** | 3D surround, volume booster, per-app volume, radio player and headphone EQ. | 31-band EQ with presets | Paid, with a trial | 11 or later | [globaldelight.com](https://www.globaldelight.com/boom/) |
+| **SystemEQ for Mac** | Free, open-source system-wide parametric EQ. | 10 or 31 bands and an AutoEq database | Free, GPLv3 | 13 or later | [project page](https://denzam.github.io/SystemEQ-for-Mac/) |
+| **Radioform** | Free, open-source system EQ with its own Core Audio output driver that you select as the output device. | 10-band EQ | Free, GPL-3.0 | See the repo | [GitHub](https://github.com/Torteous44/radioform) |
+| **eqtune** | Command-line equalizer built on Core Audio process taps, like EQ. Its docs say no Developer ID certificate or notarization is required. | Parametric bands and a preamp, with a soft limiter | Free, MIT or Apache-2.0 | See the docs | [docs.rs](https://docs.rs/eqtune) |
+
+The AutoEq wiki's page [Choosing an Equalizer App](https://github.com/jaakkopasanen/AutoEq/wiki/Choosing-an-Equalizer-App) is another independent starting point, and it also mentions Apple's AUNBandEQ plugin, which needs a plugin host app and a virtual audio device to equalize system audio. Equalizer APO is a Windows tool and does not run on a Mac.
+
+## Drivers and how each approach works
+
+Drivers are the part people most often ask about, and the sources are uneven. The eqMac repository describes a user-space system audio loopback device based on Apple's Null Audio Server plug-in example. Radioform's README describes its own Core Audio output driver. EQ uses the process tap that Apple added in macOS 14.2 and installs no driver. eqtune is also built on process taps. For SoundSource, Sound Control and Boom 3D, the pages we read do not say, so we make no claim. EQ is not the only process-tap option, and others here may also work without a driver. See [how EQ works without BlackHole](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/) for the details of the process-tap approach.
+
+## Where EQ fits, and where it does not
+
+**EQ is a good fit if** you want one free, open-source parametric EQ for everything the Mac plays, you are on macOS 14.2 or later, you use headphones and want to [import an AutoEq correction](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/), or you want to find resonances with a [frequency sweep](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/).
+
+**Look elsewhere if** you need per-app volume or per-app EQ (EQ has one curve per output, with no per-app setup), you are on a macOS version older than 14.2, you want an app that is notarized by Apple (EQ is not yet), or you need features such as surround processing. EQ's Intel build is also untested, because it is developed on Apple silicon.
+
+## How to choose
+
+- **Per-app control:** a mixer-style app such as SoundSource, Sound Control or eqMac fits better than a single system-wide curve.
+- **Older macOS:** eqMac lists support back to macOS 10.13, and Boom 3D to macOS 11.
+- **Free and open source:** eqMac Basic, SystemEQ, Radioform, eqtune and EQ are all free; check each licence and what it needs installed.
+- **Headphone corrections:** EQ, SystemEQ and Sound Control all list AutoEq support.
+
+AlternativeTo also keeps a [crowd-sourced list of eqMac alternatives](https://alternativeto.net/software/eqmac/), including FineTune and Sonexis, which we have not reviewed. All product names belong to their respective owners, and this site is not affiliated with any of them.
+
+## Frequently asked questions
+
+### What is a free alternative to eqMac?
+
+EQ is a free, open-source system-wide parametric equalizer for macOS 14.2 and later. Other free options include SystemEQ for Mac and Radioform. Each has different requirements, so check the project pages.
+
+### Is EQ the only Mac equalizer that works without a driver?
+
+No. EQ uses the macOS process tap and installs no driver. The command-line tool eqtune is also built on process taps. Some other apps may also work without a driver; their pages do not say.
+
+### Does EQ have per-app volume or per-app EQ?
+
+No. EQ applies one equalizer curve to everything on the current output, with a separate curve remembered for each output.
+
+### Does EQ run on Intel Macs?
+
+The download is a universal build, but EQ is developed on Apple silicon and the Intel half has not been tested yet.
+
+Free, open source, no account. macOS 14.2 or later.
+
+[Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
+
+Version 0.6.0 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+
+## More from EQ
+
+- [AutoEq on Mac](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/)
+- [Headphones](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/)
+- [No driver](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/)
+- [Frequency sweep](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/)
+
+---
+
+# A Mac equalizer without BlackHole or a virtual driver
+
+> How a Mac equalizer can work with no BlackHole or virtual audio driver, using the macOS 14.2 Core Audio process tap. What it needs and where it stops.
+
+Source: https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/
+
+macOS does not include a general-purpose system-wide equalizer, which is why many Mac equalizers ask you to install a virtual audio device. Since macOS 14.2 there is another way, and EQ uses it.
+
+Updated 21 November 2026 · Applies to EQ 0.6.0
+
+## The usual way, and why it is awkward
+
+An app cannot normally intercept the sound other apps send to your speakers. The long-standing workaround is a virtual audio device, a loopback driver such as BlackHole. You make that virtual device your system output, the equalizer app reads what arrives there, processes it and plays it on your real speakers or headphones. It works, but you install a driver, your output and volume keys now point at the virtual device, and removing it later is a chore.
+
+## The process tap way
+
+macOS 14.2 added a Core Audio API called a process tap, which lets an app read the audio that other processes play. EQ builds on it:
+
+1. It creates a tap of what plays on your output device, except its own sound, mixed to stereo, and mutes the original on that device while it is being read.
+2. A private aggregate device pairs the tap with your real output device.
+3. A single audio callback (an IOProc) runs the sound through a cascade of biquad filters, using the designs from the RBJ Audio EQ Cookbook, on its way to the speakers. It asks for the tap's input only, so a headset's microphone is not started.
+4. Parameter changes from the window reach the audio thread through a lock-free queue and are smoothed so that dragging a band does not click.
+
+Your output device stays your output device, and the volume keys keep working. The aggregate device is private, so it does not show up for other apps.
+
+## What you give up
+
+Being honest about the trade-offs:
+
+- **macOS 14.2 or later.** The API does not exist on older versions, so EQ does not run on them.
+- **A permission.** macOS guards audio capture behind the System Audio Recording permission, and asks the first time. Nothing is recorded or saved, and EQ makes no network connections. If you hear nothing, enable EQ under System Settings › Privacy & Security › Screen & System Audio Recording.
+- **Unsigned by Apple.** The app is not notarized, so macOS blocks the first launch until you choose **Open Anyway**. The source is public if you would rather build it yourself.
+- **PCM audio only.** If an output is passing encoded audio such as Dolby Digital through to a receiver, EQ cannot process its format. Switch passthrough off, or pick a PCM format for the device in Audio MIDI Setup.
+- **Current output only.** EQ equalizes what plays on your current output. Apps you send to another device play there untouched.
+- **Intel is untested.** The download is a universal build, but it is developed on Apple silicon and the Intel half has not been tested yet.
+
+## Quitting puts everything back
+
+No driver or background service is installed. Quitting EQ (⌘Q) restores normal audio immediately, and uninstalling is quitting the app and deleting `EQ.app`. Closing the window alone leaves EQ running in the menu bar. Settings live in `~/Library/Application Support/eq/`.
+
+## Built to be safe on the audio thread
+
+The audio thread does not allocate, lock or panic into Core Audio. A stray NaN from any app becomes silence instead of sticking in the filters, filter state is kept out of the subnormal numbers that slow Intel processors down, and an output whose format is not 32-bit float is left alone. EQ is written in Rust, with egui for the interface and objc2 for Core Audio. The code is on [GitHub](https://github.com/dylenq/macos-parametric-eq) under the GPL-3.0.
+
+Next: [apply an AutoEq headphone correction](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/), or see how EQ [compares with other Mac equalizers](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/).
+
+## Frequently asked questions
+
+### Do I need BlackHole, Soundflower or another virtual audio driver?
+
+No. EQ captures system audio with a Core Audio process tap, which is built into macOS 14.2 and later.
+
+### Why does macOS ask for permission to record audio?
+
+Reading system audio is what lets the app equalize it, and macOS guards that behind the System Audio Recording permission. Nothing is recorded or saved.
+
+### Does EQ work on macOS versions older than 14.2?
+
+No. The process tap API it relies on was added in macOS 14.2.
+
+### How do I uninstall EQ?
+
+Turn off Open at Login if you enabled it, quit the app and delete EQ.app. No drivers or background services are installed.
+
+Free, open source, no account. macOS 14.2 or later.
+
+[Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
+
+Version 0.6.0 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+
+## More from EQ
+
+- [AutoEq on Mac](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/)
+- [Headphones](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/)
+- [Frequency sweep](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/)
+- [Alternatives](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/)
+
+---
+
+# Find resonances in your headphones or speakers with a frequency sweep
+
+> Use a frequency sweep to hear where your headphones or speakers ring, pin the peak with Space, and add a narrow cut. A step-by-step guide with EQ for Mac.
+
+Source: https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/
+
+A sine sweep glides through the whole frequency range so you can hear where your headphones or speakers ring, then lets you mark the spot and cut it.
+
+Updated 21 November 2026 · Applies to EQ 0.6.0
+
+## Why a sweep helps
+
+Music hides resonances because it never plays one frequency by itself. A sweep does exactly that: a pure tone that moves slowly from low to high. Where a driver, an enclosure or an ear cup resonates, the tone suddenly sounds louder, buzzier or harsher. Those are the narrow peaks a parametric equalizer is good at removing.
+
+The sweep in EQ plays through the equalizer, so it also shows what your current curve is doing to each frequency, and it plays in place of system audio while it runs.
+
+## Step by step
+
+1. **Start quietly.** Turn the volume down, then switch on **Sweep**. EQ plays a sine sweep through the equalizer in place of system audio.
+2. **Set the sweep.** Open the panel with the arrow next to the Sweep switch to choose a logarithmic or linear sweep and set its range, length and level.
+3. **Listen and mark.** Watch the marker move along the curve. When the tone rings, buzzes or jumps out, press Space (or M) to pin that frequency on the curve.
+4. **Cut the peak.** Click a pin to add a narrow cut at that frequency.
+5. **Check the result.** Run the sweep again, or use Set A and ⌥⌘B to compare before and after at matched volume. Right-click a pin to remove it.
+
+![EQ playing a frequency sweep at 5.2 kHz, with peaks marked at 180 Hz, 2.8 kHz and 7.4 kHz and a narrow cut placed on the 2.8 kHz mark](https://dylenq.github.io/macos-parametric-eq/screenshot-sweep-light.png)
+
+The curve shows where the sweep currently is, and it switches itself off at the end. Each output keeps its own marks, so the pins you set for your headphones are not mixed up with the ones for your speakers.
+
+## Tips for good results
+
+- **Keep the level modest.** A sweep concentrates energy at one frequency at a time. Start low and raise it only as far as you need.
+- **Sweep more than once.** The first pass tells you roughly where; a shorter, slower sweep over a narrower range tells you exactly.
+- **Cut narrowly, and as little as works.** The pin's cut is narrow on purpose. Scroll over a band to widen or narrow its Q, and drag it to adjust the depth. Check against music before you trust it.
+- **Mind the headroom.** Cuts do not run out of room the way boosts do, but the top bar still shows the headroom if you also add boosts.
+- **Trust your ears over the picture.** What you hear depends on the device, how it sits on your head and your own hearing. The marks are a starting point for tuning, not a measurement.
+
+## Sweep, then correct
+
+A sweep and a measured correction complement each other. Start from an [AutoEq profile](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/) for your headphone model, then use a sweep to find anything left that bothers you on your unit. See also the [headphone equalizer guide](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/).
+
+## Frequently asked questions
+
+### What is a frequency sweep?
+
+A sine tone that glides from a low frequency to a high one. Where your headphones or speakers resonate, the tone sounds louder or harsher, which shows you where a narrow cut may help.
+
+### How do I mark a peak while the sweep plays?
+
+Press Space or M when it rings. The frequency is pinned on the curve. Click the pin to put a narrow cut there, and right-click it to remove it.
+
+### Does the sweep play through my normal audio?
+
+It plays through the EQ in place of system audio, and switches itself off at the end.
+
+### Are my marks kept per output?
+
+Yes. Each output keeps its own marks.
+
+Free, open source, no account. macOS 14.2 or later.
+
+[Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
+
+Version 0.6.0 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+
+## More from EQ
+
+- [AutoEq on Mac](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/)
+- [Headphones](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/)
+- [No driver](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/)
+- [Alternatives](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/)
+
+---
+
+# A headphone equalizer for Mac, for every output
+
+> Tune headphones, AirPods or speakers on a Mac with a free system-wide parametric equalizer. Per-output curves, AutoEq import, bass boost, no driver.
+
+Source: https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/
+
+Set your headphones up once and let the Mac remember. EQ keeps a separate equalizer curve for each output device and switches to it when you do.
+
+Updated 21 November 2026 · Applies to EQ 0.6.0
+
+## What it does for headphones
+
+EQ equalizes what plays on your current output device, so it works the same whether that is the built-in speakers, wired headphones or a headset. It is not tied to a particular headphone brand. If macOS lists a device as an output, EQ can equalize what plays on it.
+
+The common jobs:
+
+- **Correct a known frequency response.** Import an [AutoEq correction](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/) for your model, or any Equalizer APO `ParametricEQ.txt` file.
+- **Add or reduce bass.** Use the bass control (a shelf at 100 Hz, ±12 dB), the built-in Bass preset, or a low-shelf band of your own.
+- **Tame harsh treble.** Use the treble control (a shelf at 10 kHz, ±12 dB), or pull down a single peak band where it bothers you. The [frequency sweep](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/) helps you find it.
+- **Fix a lopsided fit.** The balance control turns one side down.
+- **Make speech clearer.** Start from the built-in Vocal preset and adjust.
+
+## One curve per output
+
+Speakers and headphones almost never want the same curve. EQ remembers each output's settings and brings them back when you switch to it, so plugging in your headphones does not leave you with the speaker curve. Switching outputs keeps the EQ running. You can turn this off under Equalizer if you prefer a single curve everywhere.
+
+![EQ playing a frequency sweep at 5.2 kHz, with peaks marked at 180 Hz, 2.8 kHz and 7.4 kHz and a narrow cut placed on the 2.8 kHz mark](https://dylenq.github.io/macos-parametric-eq/screenshot-sweep-light.png)
+
+## AirPods and other Bluetooth headphones
+
+EQ is not specific to AirPods or any other headphone model, and this page makes no promise about particular Bluetooth devices. What EQ does is behaviour at the output: it equalizes what plays on the output macOS is using, and keeps running when you switch outputs. If your AirPods or headset appear as the current output, the EQ applies to them like any other device. EQ is a general-purpose equalizer that covers every output rather than one product.
+
+## Protect your ears and your sound
+
+- Boosting makes things louder, and loud boosts can clip. EQ shows the headroom in the top bar and offers a preamp that just fits. Clip protection, a limiter, is on by default.
+- Compare fairly. **Set A**, make your change, then flip with ⌥⌘B: the louder side is turned down to match, so a change cannot win just by being louder.
+- Everything is undoable (⌘Z), including applying a preset and Reset.
+
+## Setup in a minute
+
+1. **Install EQ.** Download `EQ.zip` from the latest release, unzip it, move `EQ.app` to Applications and open it. Because the app is not notarized, use **Open Anyway** in System Settings › Privacy & Security the first time, and allow system audio capture when asked.
+2. **Select your headphones as the output.** Choose your headphones as the Mac's output device and play something. EQ follows the output you switch to.
+3. **Shape the sound.** Drag points on the curve, load a preset such as Bass or Vocal, or import an AutoEq file with **Presets › Import…**.
+4. **Check headroom and compare.** Accept the suggested preamp if the top bar shows the boosts running over full scale, then use ⌘B or Set A and ⌥⌘B to compare.
+5. **Save it.** Choose **Save As…** (⇧⌘S) to keep it as a preset. The curve itself is remembered for that output.
+
+## Frequently asked questions
+
+### Does EQ work with AirPods?
+
+EQ equalizes what plays on the output macOS is using. If your AirPods are the current output device it applies to them like any other output. EQ is not specific to AirPods or any other model, and nothing here is a promise about Bluetooth behaviour.
+
+### Can I have different EQ settings for speakers and headphones?
+
+Yes. Each output remembers its own curve and gets it back when you switch to it. You can turn this off under Equalizer to use one curve everywhere.
+
+### How do I boost the bass on my Mac?
+
+Use the bass control, a shelf at 100 Hz with up to 12 dB of gain, or the built-in Bass preset, or add a low-shelf band. Watch the headroom in the top bar and accept the suggested preamp if the boost runs over full scale.
+
+### Does the equalizer change a call on a headset while music plays on the speakers?
+
+No. EQ equalizes what plays on the current output. An app you route to another device plays there untouched.
+
+Free, open source, no account. macOS 14.2 or later.
+
+[Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
+
+Version 0.6.0 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+
+## More from EQ
+
+- [AutoEq on Mac](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/)
+- [No driver](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/)
+- [Frequency sweep](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/)
+- [Alternatives](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/)
