@@ -1,0 +1,89 @@
+# Points the Homebrew cask in dylenq/homebrew-tap at a release once it is published, so
+# `brew install --cask dylenq/tap/eq` and `brew upgrade` get the new version.
+#
+# release.yml only drafts a release; this runs when you publish the draft, because the
+# download URL the cask uses does not exist before that. Prereleases are skipped. To point
+# the cask at a release by hand, run this workflow from the Actions tab with its tag.
+#
+# Needs one repository secret:
+#   TAP_DEPLOY_KEY  private half of a deploy key with write access to dylenq/homebrew-tap
+name: Homebrew cask
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to point the cask at, e.g. v0.6.0
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: homebrew-cask
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check the deploy key is set
+        env:
+          TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
+        run: |
+          if [ -z "$TAP_DEPLOY_KEY" ]; then
+            echo "::error::The TAP_DEPLOY_KEY secret is not set; see the top of cask.yml."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+
+      - name: Read the release
+        run: |
+          printf '%s\n' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' ||
+            { echo "::error::Not a release tag: $TAG"; exit 1; }
+          state=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"')
+          if [ "$state" != "false false" ]; then
+            echo "::error::$TAG is a draft or a prerelease (draft, prerelease: $state)."
+            exit 1
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern EQ.zip --pattern EQ.zip.sha256 --dir "$RUNNER_TEMP/release"
+          sha=$(sha256sum "$RUNNER_TEMP/release/EQ.zip" | cut -d ' ' -f 1)
+          published=$(cut -d ' ' -f 1 "$RUNNER_TEMP/release/EQ.zip.sha256")
+          if [ "$sha" != "$published" ]; then
+            echo "::error::EQ.zip hashes to $sha but EQ.zip.sha256 says $published."
+            exit 1
+          fi
+          {
+            echo "VERSION=${TAG#v}"
+            echo "SHA256=$sha"
+          } >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v7
+        with:
+          repository: dylenq/homebrew-tap
+          ssh-key: ${{ secrets.TAP_DEPLOY_KEY }}
+          path: tap
+
+      - name: Update the cask
+        run: |
+          scripts/bump-cask.sh "$VERSION" "$SHA256" tap/Casks/eq.rb
+          cd tap
+          if git diff --quiet; then
+            echo "The cask already points at $VERSION."
+            git push --dry-run origin HEAD
+            exit 0
+          fi
+          git diff
+          git config user.name dylenq
+          git config user.email 86890679+dylenq@users.noreply.github.com
+          git commit -am "Update EQ to $VERSION"
+          git push origin HEAD
