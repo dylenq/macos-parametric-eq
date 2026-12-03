@@ -100,6 +100,9 @@ output device and volume keys keep working as usual.
 4. Allow system audio capture when macOS asks. If you hear nothing, enable EQ under
    **System Settings > Privacy & Security > Screen & System Audio Recording**.
 
+With [Homebrew](https://brew.sh), `brew install --cask dylenq/tap/eq` does steps 1 and 2
+for you. Steps 3 and 4 still apply.
+
 Closing the window leaves EQ running in the menu bar. Quitting the app (⌘Q) restores
 normal audio immediately.
 

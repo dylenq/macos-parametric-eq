@@ -113,6 +113,8 @@ A neutral, sourced look at Mac equalizers.
 3. The app is not notarized by Apple, so macOS blocks the first launch. Open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway**.
 4. Allow system audio capture when macOS asks. If you hear nothing, enable EQ under **System Settings › Privacy & Security › Screen & System Audio Recording**.
 
+With [Homebrew](https://brew.sh), `brew install --cask dylenq/tap/eq` does steps 1 and 2 for you. Steps 3 and 4 still apply.
+
 ## Frequently asked questions
 
 ### Do I need BlackHole, Soundflower or another virtual audio driver?
