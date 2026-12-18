@@ -170,6 +170,18 @@ pub fn output_formats(device: AudioObjectID) -> Vec<AudioStreamBasicDescription>
         .collect()
 }
 
+/// The channels of each input stream of the device, in order.
+#[cfg(test)]
+pub fn input_streams(device: AudioObjectID) -> Vec<u32> {
+    get_ids(device, kAudioDevicePropertyStreams, INPUT)
+        .into_iter()
+        .filter_map(|stream| unsafe {
+            get::<AudioStreamBasicDescription, ()>(stream, kAudioStreamPropertyVirtualFormat, None)
+        })
+        .map(|format| format.mChannelsPerFrame)
+        .collect()
+}
+
 /// Whether samples in this format are native 32-bit floats, the only kind the IOProc writes.
 /// Encoded audio passed through to a receiver, for instance, is not.
 pub fn is_float32(format: &AudioStreamBasicDescription) -> bool {

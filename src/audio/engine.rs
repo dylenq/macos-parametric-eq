@@ -133,12 +133,17 @@ impl Engine {
         let aggregate = Aggregate::new(&output_uid, composition.as_deref(), &tap)?;
         // The tap mutes the output as soon as the aggregate reads it. If the aggregate can't
         // play on the output's streams, that would leave silence, so the output is left alone.
-        let ours: Vec<usize> = devices::output_formats(aggregate.id)
-            .iter()
-            .map(|f| f.mChannelsPerFrame as usize)
-            .collect();
-        if !plays_like(&ours, &streams) {
-            return Err("EQ can't play to this output's channels, so it is left as it is".into());
+        // A device may take a moment to show its streams in a new aggregate.
+        let ours = || -> Vec<usize> {
+            devices::output_formats(aggregate.id).iter().map(|f| f.mChannelsPerFrame as usize).collect()
+        };
+        let mut tries = 0;
+        while !plays_like(&ours(), &streams) {
+            tries += 1;
+            if tries > 10 {
+                return Err("EQ can't play to this output's channels, so it is left as it is".into());
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
         }
         let sample_rate = devices::sample_rate(aggregate.id)
             .or_else(|| devices::sample_rate(output_device))

@@ -204,14 +204,22 @@ mod tests {
         for stacked in [false, true] {
             let user = user_aggregate(stacked);
             let uid = devices::device_uid(user).unwrap();
-            let composition = devices::aggregate_composition(user);
-            assert!(composition.is_some(), "the aggregate is recognised");
+            let composition = devices::aggregate_composition(user).expect("the aggregate is recognised");
+            let is_stacked = get(&composition, kAudioAggregateDeviceIsStackedKey);
+            assert!(same(is_stacked, &NSNumber::new_bool(stacked)), "stacking is read");
             println!("aggregate of: {}", devices::sub_device_names(user).join(", "));
             let tap = Tap::new(&uid, 0).expect("tap");
-            let ours = Aggregate::new(&uid, composition.as_deref(), &tap).expect("aggregate");
-            println!("stacked {stacked}: user {:?}, ours {:?}", streams(user), streams(ours.id));
+            let ours = Aggregate::new(&uid, Some(&composition), &tap).expect("aggregate");
+            let inputs = devices::input_streams(ours.id);
+            println!(
+                "stacked {stacked}: user {:?}, ours {:?}, ours in {inputs:?}",
+                streams(user),
+                streams(ours.id)
+            );
             assert!(!streams(user).is_empty());
             assert_eq!(streams(ours.id), streams(user));
+            // The IOProc reads only the last input stream, and expects the tap's stereo there.
+            assert_eq!(inputs.last(), Some(&2), "the tap is the last input");
             drop(ours);
             drop(tap);
             unsafe { AudioHardwareDestroyAggregateDevice(user) };
