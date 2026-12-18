@@ -1,11 +1,14 @@
 use objc2::rc::Retained;
+use objc2::runtime::AnyObject;
 use objc2_core_audio::{
     AudioDeviceIOProcID, AudioHardwareIOProcStreamUsage, AudioObjectGetPropertyData,
     AudioObjectGetPropertyDataSize, AudioObjectID, AudioObjectPropertyAddress,
     AudioObjectPropertyScope, AudioObjectPropertySelector, AudioObjectSetPropertyData,
+    kAudioAggregateDevicePropertyActiveSubDeviceList, kAudioAggregateDevicePropertyComposition,
     kAudioDevicePropertyDeviceUID, kAudioDevicePropertyIOProcStreamUsage,
     kAudioDevicePropertyNominalSampleRate, kAudioDevicePropertyPreferredChannelsForStereo,
-    kAudioDevicePropertyStreams, kAudioHardwarePropertyDefaultOutputDevice,
+    kAudioDevicePropertyStreams, kAudioDevicePropertyTransportType,
+    kAudioDeviceTransportTypeAggregate, kAudioHardwarePropertyDefaultOutputDevice,
     kAudioHardwarePropertyTranslatePIDToProcessObject, kAudioObjectPropertyElementMain,
     kAudioObjectPropertyName, kAudioObjectPropertyScopeGlobal, kAudioObjectPropertyScopeInput,
     kAudioObjectPropertyScopeOutput, kAudioObjectSystemObject, kAudioStreamPropertyVirtualFormat,
@@ -14,7 +17,7 @@ use objc2_core_audio_types::{
     AudioStreamBasicDescription, kAudioFormatFlagIsBigEndian, kAudioFormatFlagIsFloat,
     kAudioFormatFlagIsNonMixable, kAudioFormatLinearPCM,
 };
-use objc2_foundation::NSString;
+use objc2_foundation::{NSDictionary, NSString};
 use std::ffi::c_void;
 use std::mem::MaybeUninit;
 use std::ptr::NonNull;
@@ -124,6 +127,32 @@ pub fn device_name(device: AudioObjectID) -> Option<String> {
     get_string(device, kAudioObjectPropertyName).map(|s| s.to_string())
 }
 
+fn is_aggregate(device: AudioObjectID) -> bool {
+    let transport: Option<u32> = unsafe { get::<_, ()>(device, kAudioDevicePropertyTransportType, None) };
+    transport == Some(kAudioDeviceTransportTypeAggregate)
+}
+
+/// How an aggregate device, such as one made in Audio MIDI Setup, is put together: its
+/// devices, main device, clock and stacking, under the keys an aggregate is created with.
+/// None for any other device.
+pub fn aggregate_composition(device: AudioObjectID) -> Option<Retained<NSDictionary<NSString, AnyObject>>> {
+    if !is_aggregate(device) {
+        return None;
+    }
+    // A CFDictionary, which Core Audio hands back retained.
+    let raw: *mut NSDictionary<NSString, AnyObject> =
+        unsafe { get::<_, ()>(device, kAudioAggregateDevicePropertyComposition, None)? };
+    unsafe { Retained::from_raw(raw) }
+}
+
+/// The names of the devices an aggregate device plays to and records from, for bug reports.
+pub fn sub_device_names(device: AudioObjectID) -> Vec<String> {
+    get_ids(device, kAudioAggregateDevicePropertyActiveSubDeviceList, GLOBAL)
+        .into_iter()
+        .map(|id| device_name(id).unwrap_or_else(|| "unnamed".into()))
+        .collect()
+}
+
 /// The channels, numbered from 1, that the device plays stereo on: what Audio MIDI Setup's
 /// Configure Speakers chose, usually 1 and 2.
 pub fn stereo_channels(device: AudioObjectID) -> Option<[u32; 2]> {
@@ -138,6 +167,18 @@ pub fn output_formats(device: AudioObjectID) -> Vec<AudioStreamBasicDescription>
         .filter_map(|stream| unsafe {
             get::<AudioStreamBasicDescription, ()>(stream, kAudioStreamPropertyVirtualFormat, None)
         })
+        .collect()
+}
+
+/// The channels of each input stream of the device, in order.
+#[cfg(test)]
+pub fn input_streams(device: AudioObjectID) -> Vec<u32> {
+    get_ids(device, kAudioDevicePropertyStreams, INPUT)
+        .into_iter()
+        .filter_map(|stream| unsafe {
+            get::<AudioStreamBasicDescription, ()>(stream, kAudioStreamPropertyVirtualFormat, None)
+        })
+        .map(|format| format.mChannelsPerFrame)
         .collect()
 }
 
