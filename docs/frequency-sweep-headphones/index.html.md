@@ -60,7 +60,7 @@ Free, open source, no account. macOS 14.2 or later.
 
 [Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
 
-Version 0.6.0 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.7.0 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 ## More from EQ
 

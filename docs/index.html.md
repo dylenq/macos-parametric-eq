@@ -8,7 +8,7 @@ A free, open-source EQ for every sound your Mac plays: music, browsers, games an
 
 [Download for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
 
-Version 0.6.0 · macOS 14.2 or later · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.7.0 · macOS 14.2 or later · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 ![EQ for macOS showing a frequency response curve with five draggable bands, a preset menu, a preamp slider, a band list and bass, treble and balance controls](https://dylenq.github.io/macos-parametric-eq/screenshot-light.png)
 
