@@ -115,7 +115,8 @@ impl Engine {
         // The IOProc writes 32-bit floats. Written into an output passing encoded audio
         // through, they would play as loud noise, so such an output is left alone. If the
         // formats cannot be read at all, the output is assumed to be the usual float one.
-        // The aggregate's output streams are the device's own, in the same order.
+        // The aggregate's output streams are the device's own, in the same order: checked
+        // once it exists.
         let formats = devices::output_formats(output_device);
         if !formats.iter().all(devices::is_float32) {
             return Err("EQ can't process this output's audio format. If it passes encoded \
@@ -128,7 +129,17 @@ impl Engine {
         // Only what plays on the stream with the speakers is tapped, and muted: apps playing
         // to other devices, such as a call on a headset, are left where they are.
         let tap = Tap::new(&output_uid, devices::stream_of_channel(&streams, left).unwrap_or(0))?;
-        let aggregate = Aggregate::new(&output_uid, &tap)?;
+        let composition = devices::aggregate_composition(output_device);
+        let aggregate = Aggregate::new(&output_uid, composition.as_deref(), &tap)?;
+        // The tap mutes the output as soon as the aggregate reads it. If the aggregate can't
+        // play on the output's streams, that would leave silence, so the output is left alone.
+        let ours: Vec<usize> = devices::output_formats(aggregate.id)
+            .iter()
+            .map(|f| f.mChannelsPerFrame as usize)
+            .collect();
+        if !plays_like(&ours, &streams) {
+            return Err("EQ can't play to this output's channels, so it is left as it is".into());
+        }
         let sample_rate = devices::sample_rate(aggregate.id)
             .or_else(|| devices::sample_rate(output_device))
             .ok_or("Could not read the output sample rate")?;
@@ -187,6 +198,12 @@ impl Engine {
     pub fn send(&mut self, params: ChainParams) -> bool {
         self.params.push(params).is_ok()
     }
+}
+
+/// Whether an aggregate with output streams of `ours` channels each plays on an output whose
+/// streams have `device` channels each: the same streams, unless the output's could not be read.
+fn plays_like(ours: &[usize], device: &[usize]) -> bool {
+    !ours.is_empty() && (device.is_empty() || ours == device)
 }
 
 /// Why the output would not start, in words where the code is a common one.
@@ -427,6 +444,18 @@ mod tests {
         producer.push(ChainParams::from_state(&state, 48_000.0)).unwrap();
         assert!(run(&mut callback, 10) > 0.1, "a new run plays");
         assert_eq!(meters.sweep_finished(), 0);
+    }
+
+    #[test]
+    fn the_aggregate_must_have_the_outputs_streams() {
+        assert!(plays_like(&[2], &[2]));
+        assert!(plays_like(&[2, 2], &[2, 2]));
+        // An aggregate nested in the user's has no outputs at all.
+        assert!(!plays_like(&[], &[2]));
+        assert!(!plays_like(&[2], &[2, 2]));
+        // The output's own streams could not be read: any output will do.
+        assert!(plays_like(&[2], &[]));
+        assert!(!plays_like(&[], &[]));
     }
 
     #[test]

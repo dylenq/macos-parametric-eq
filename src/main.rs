@@ -100,6 +100,9 @@ fn status() -> Result<(), String> {
     let name = devices::device_name(device).unwrap_or_else(|| "unnamed".into());
     let uid = devices::device_uid(device).map(|u| u.to_string()).unwrap_or_default();
     println!("output: {name} [{uid}]");
+    if devices::aggregate_composition(device).is_some() {
+        println!("aggregate of: {}", devices::sub_device_names(device).join(", "));
+    }
     match devices::sample_rate(device) {
         Some(rate) => println!("sample rate: {rate} Hz"),
         None => problems.push("the output's sample rate can't be read"),

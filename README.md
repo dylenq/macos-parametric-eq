@@ -237,6 +237,7 @@ cargo clippy --all-targets -- -D warnings
 target/EQ.app/Contents/MacOS/eq --status            # output device, format, settings
 target/EQ.app/Contents/MacOS/eq --headless 10       # equalize without a window, print levels
 cargo test --release screenshots -- --ignored       # redraw the screenshots in docs/
+cargo test aggregate -- --ignored                   # aggregate outputs, on the built-in devices
 ```
 
 Only one EQ runs at a time, since two would capture each other's output; quit the app
