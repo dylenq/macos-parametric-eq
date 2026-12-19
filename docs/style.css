@@ -60,3 +60,9 @@ footer.site-footer { color: var(--muted); font-size: 14px; padding: 56px 16px; t
 footer.site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; margin-bottom: 14px; }
 footer.site-footer a { color: inherit; }
 @media (max-width: 480px) { body { font-size: 16px; } h2 { font-size: 24px; } header.hero { padding-top: 36px; } }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 24px 0 0; }
+.shots figure { margin: 0; }
+.shots picture img { margin: 0; }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+figure.shot { margin: 16px 0 8px; }
+figure.shot img { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 12px; border: 1px solid var(--line); }

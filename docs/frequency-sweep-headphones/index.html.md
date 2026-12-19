@@ -58,7 +58,7 @@ Yes. Each output keeps its own marks.
 
 Free, open source, no account. macOS 14.2 or later.
 
-[Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
+[Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
 Version 0.7.0 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 

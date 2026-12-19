@@ -64,7 +64,7 @@ Turn off Open at Login if you enabled it, quit the app and delete EQ.app. No dri
 
 Free, open source, no account. macOS 14.2 or later.
 
-[Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest)
+[Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
 Version 0.7.0 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 

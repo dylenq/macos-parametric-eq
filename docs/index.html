@@ -38,7 +38,7 @@
   "isAccessibleForFree": true,
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://dylenq.github.io/macos-parametric-eq/",
-  "downloadUrl": "https://github.com/dylenq/macos-parametric-eq/releases/latest",
+  "downloadUrl": "https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip",
   "codeRepository": "https://github.com/dylenq/macos-parametric-eq",
   "screenshot": "https://dylenq.github.io/macos-parametric-eq/screenshot-light.png",
   "image": "https://dylenq.github.io/macos-parametric-eq/social-preview.png",
@@ -130,14 +130,16 @@
   <img class="icon" src="icon.png" alt="EQ app icon" width="96" height="96">
   <h1>The free system-wide parametric equalizer for Mac</h1>
   <p class="lede">A free, open-source EQ for every sound your Mac plays: music, browsers, games and calls. No audio driver, no kernel extension, no account.</p>
-  <a class="cta" href="https://github.com/dylenq/macos-parametric-eq/releases/latest">Download for macOS</a>
-  <p class="meta">Version 0.7.0 · macOS 14.2 or later · universal build, developed on Apple silicon · <a href="https://github.com/dylenq/macos-parametric-eq">Source on GitHub</a></p>
+  <a class="cta" href="https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip">Download EQ.zip</a>
+  <p class="meta">Version 0.7.0 · macOS 14.2 or later · universal build, developed on Apple silicon · <a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">Release notes and checksum</a> · <a href="https://github.com/dylenq/macos-parametric-eq">Source on GitHub</a></p>
+  <p class="meta">Or with Homebrew: <code>brew install --cask dylenq/tap/eq</code></p>
 </header>
 
 <main class="wrap">
   <picture><source media="(prefers-color-scheme: dark)" srcset="screenshot-dark.png"><img src="screenshot-light.png" width="2240" height="1280" alt="EQ for macOS showing a frequency response curve with five draggable bands, a preset menu, a preamp slider, a band list and bass, treble and balance controls"></picture>
 
   <p>EQ is a Mac equalizer that applies a parametric EQ to all system audio, on speakers or headphones. Shape the sound by dragging points on a frequency-response curve, the way you would in a studio EQ plugin, and hear the change immediately.</p>
+  <p>It is a true parametric EQ: every band has its own frequency, gain and Q, so an AutoEq headphone correction is applied filter for filter rather than fitted to fixed sliders. A volume-matched A/B lets you hear whether a change is better, not just louder.</p>
   <p>Unlike most Mac equalizers it does not install a virtual audio device. It uses the Core Audio process tap API Apple added in macOS 14.2, so there is nothing to uninstall and your output device and volume keys keep working as usual. <a href="equalizer-without-blackhole/">See how it works</a>.</p>
 
   <h2>Features</h2>
@@ -150,12 +152,17 @@
     <div><h3>Volume-matched A/B</h3><p>Compare before and after a change at the same loudness, so louder never fools your ears.</p></div>
     <div><h3>Bass, treble and balance</h3><p>Tone shelves at 100 Hz and 10 kHz and a left/right balance, in both modes.</p></div>
     <div><h3>Presets</h3><p>Flat, Bass, Treble and Vocal built in, and your own saved by name. Applying one can be undone.</p></div>
-    <div><h3>AutoEq headphone presets</h3><p>Import a headphone correction from AutoEq, or any Equalizer APO ParametricEQ.txt file.</p></div>
+    <div><h3>AutoEq headphone presets</h3><p>Import a headphone correction from AutoEq, or any Equalizer APO ParametricEQ.txt file. Each filter keeps its own frequency and Q.</p></div>
     <div><h3>A curve for each output</h3><p>Speakers and headphones each remember their own EQ and get it back when you switch.</p></div>
     <div><h3>Clip protection</h3><p>A built-in limiter keeps heavy boosts from distorting. On by default.</p></div>
     <div><h3>Lives in the menu bar</h3><p>Close the window and the EQ keeps running. Switch presets or bypass from the menu bar, and open at login.</p></div>
-    <div><h3>Private</h3><p>Audio is processed on your Mac and never leaves it. The app makes no network connections.</p></div>
+    <div><h3>Private</h3><p>Audio is processed on your Mac and never leaves it. The app makes no network connections, not even to check for updates.</p></div>
     <div><h3>Native feel</h3><p>Light and dark appearance, your accent color, undo and redo, and a full menu bar.</p></div>
+  </div>
+
+  <div class="shots">
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="screenshot-sweep-dark.png"><img src="screenshot-sweep-light.png" width="2240" height="1280" loading="lazy" alt="EQ playing a frequency sweep at 5.2 kHz, with peaks marked at 180 Hz, 2.8 kHz and 7.4 kHz and a narrow cut placed on the 2.8 kHz mark"></picture><figcaption>Sweep, mark where it rings, and turn the mark into a cut.</figcaption></figure>
+    <figure><picture><source media="(prefers-color-scheme: dark)" srcset="screenshot-graphic-dark.png"><img src="screenshot-graphic-light.png" width="2240" height="1280" loading="lazy" alt="EQ in graphic mode with ten sliders set to the built-in Vocal preset and the smooth curve they make"></picture><figcaption>Prefer sliders? Graphic mode has 5, 10, 15 or 31.</figcaption></figure>
   </div>
 
   <h2>Guides</h2>
@@ -169,12 +176,13 @@
 
   <h2>Install</h2>
   <ol>
-    <li>Download <code>EQ.zip</code> from the <a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">latest release</a> and unzip it.</li>
+    <li><a href="https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip">Download <code>EQ.zip</code></a> and unzip it. The <a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">release page</a> has the notes and the SHA-256 checksum.</li>
     <li>Move <code>EQ.app</code> to Applications and open it.</li>
-    <li>The app is not notarized by Apple, so macOS blocks the first launch. Open <b>System Settings › Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b>.</li>
-    <li>Allow system audio capture when macOS asks. If you hear nothing, enable EQ under <b>System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording</b>.</li>
+    <li>The app is not notarized by Apple, so macOS blocks the first launch. Click <b>Done</b> on the warning, then open <b>System Settings › Privacy &amp; Security</b> (<a href="x-apple.systempreferences:com.apple.preference.security?Security">open it</a>), scroll to <b>Security</b>, and click <b>Open Anyway</b>. You only do this once.
+      <figure class="shot"><img src="open-anyway.png" width="960" height="370" loading="lazy" alt="The Security section of Privacy &amp; Security in System Settings, saying “EQ.app” was blocked to protect your Mac, with an Open Anyway button"><figcaption>Privacy &amp; Security, Security section, after the first launch.</figcaption></figure></li>
+    <li>Allow system audio capture when macOS asks. If you hear nothing, enable EQ under <b>System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording</b>; EQ offers a button that opens it when no audio arrives.</li>
   </ol>
-  <p>With <a href="https://brew.sh">Homebrew</a>, <code>brew install --cask dylenq/tap/eq</code> does steps 1 and 2 for you. Steps 3 and 4 still apply.</p>
+  <p>With <a href="https://brew.sh">Homebrew</a>, <code>brew install --cask dylenq/tap/eq</code> does steps 1 and 2 for you. Steps 3 and 4 still apply. To update, use <b>EQ › Check for Updates…</b>, which opens the latest release in your browser, or <code>brew upgrade</code>.</p>
 
   <h2>Frequently asked questions</h2>
 <details><summary>Do I need BlackHole, Soundflower or another virtual audio driver?</summary><p>No. EQ captures system audio with a Core Audio process tap, which is built into macOS 14.2 and later.</p></details>
