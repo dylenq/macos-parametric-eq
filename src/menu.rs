@@ -25,6 +25,10 @@ pub enum Command {
     SetAbReference,
     /// Switch between A and the current settings.
     ToggleAb,
+    /// Open the newest release in the browser.
+    CheckForUpdates,
+    OpenWebsite,
+    ReportProblem,
 }
 
 /// Menu item id of the preset at an index: "preset:3".
@@ -32,7 +36,7 @@ const PRESET_ID: &str = "preset:";
 
 impl Command {
     /// Every command with a fixed menu item. Presets get theirs as they are created.
-    const FIXED: [Command; 20] = [
+    const FIXED: [Command; 23] = [
         Command::Undo,
         Command::Redo,
         Command::ToggleBypass,
@@ -52,6 +56,9 @@ impl Command {
         Command::ToggleLogin,
         Command::SetAbReference,
         Command::ToggleAb,
+        Command::CheckForUpdates,
+        Command::OpenWebsite,
+        Command::ReportProblem,
         Command::Quit,
     ];
 
@@ -82,6 +89,9 @@ impl Command {
             Command::Quit => "quit".into(),
             Command::SetAbReference => "set-a".into(),
             Command::ToggleAb => "compare-ab".into(),
+            Command::CheckForUpdates => "check-for-updates".into(),
+            Command::OpenWebsite => "website".into(),
+            Command::ReportProblem => "report-problem".into(),
         }
     }
 
@@ -253,6 +263,9 @@ impl AppMenu {
             CheckMenuItem::with_id(Command::ToggleLogin.id(), "Open at Login", true, false, None);
         // A custom Quit so settings are saved and audio is restored before exiting.
         let quit = item(Command::Quit, "Quit EQ", command_key(Code::KeyQ));
+        let updates = item(Command::CheckForUpdates, "Check for Updates…", None);
+        let website = item(Command::OpenWebsite, "EQ Website", None);
+        let report = item(Command::ReportProblem, "Report a Problem…", None);
 
         let separator = PredefinedMenuItem::separator;
         let app = Submenu::with_items(
@@ -260,6 +273,7 @@ impl AppMenu {
             true,
             &[
                 &PredefinedMenuItem::about(Some("About EQ"), None),
+                &updates,
                 &separator(),
                 &open_at_login,
                 &separator(),
@@ -315,9 +329,11 @@ impl AppMenu {
                 &PredefinedMenuItem::close_window(None),
             ],
         )?;
-        let menu = Menu::with_items(&[&app, &edit, &equalizer, &presets, &window])?;
+        let help = Submenu::with_items("Help", true, &[&website, &report])?;
+        let menu = Menu::with_items(&[&app, &edit, &equalizer, &presets, &window, &help])?;
         menu.init_for_nsapp();
         window.set_as_windows_menu_for_nsapp();
+        help.set_as_help_menu_for_nsapp();
 
         let (sender, commands) = mpsc::channel();
         let ctx = ctx.clone();

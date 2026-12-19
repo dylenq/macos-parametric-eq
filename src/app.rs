@@ -336,6 +336,15 @@ impl App {
         self.notify_for(text, NOTICE_HOLD);
     }
 
+    /// Opens a page in the browser or a pane of System Settings, saying so if it can't.
+    fn open(&mut self, url: &str) -> bool {
+        let opened = appkit::open_url(url);
+        if !opened {
+            self.notify(format!("Could not open {url}"));
+        }
+        opened
+    }
+
     fn notify_for(&mut self, text: impl Into<String>, hold: Duration) {
         self.notice = Some(Notice {
             text: text.into(),
@@ -563,6 +572,16 @@ impl App {
                 }
                 Command::SetAbReference => self.ab_request(AbRequest::Set),
                 Command::ToggleAb => self.ab_request(AbRequest::Toggle),
+                Command::CheckForUpdates => {
+                    if self.open(appkit::RELEASES_URL) {
+                        self.notify(format!(
+                            "This is EQ {}. The latest release is open in your browser",
+                            env!("CARGO_PKG_VERSION")
+                        ));
+                    }
+                }
+                Command::OpenWebsite => _ = self.open(appkit::WEBSITE_URL),
+                Command::ReportProblem => _ = self.open(appkit::NEW_ISSUE_URL),
                 Command::Undo | Command::Redo => {}
             }
         }
@@ -781,6 +800,9 @@ impl eframe::App for App {
         }
         if let Some(request) = requests.ab {
             self.ab_request(request);
+        }
+        if requests.open_privacy {
+            self.open(appkit::AUDIO_PRIVACY_URL);
         }
         if let Some(dialog) = &mut self.dialog
             && let Some(outcome) = dialog.show(ui.ctx(), &mut self.settings)
