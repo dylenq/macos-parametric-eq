@@ -20,5 +20,8 @@ System-wide parametric EQ for macOS in Rust (egui/eframe, objc2 Core Audio bindi
   aggregate's output streams differ from the output's, rather than muting the system.
 
 ## Gotchas
+- Edit `bundle/Info.plist` by hand or with sed: PlistBuddy rewrites the whole file's formatting.
+- Leave the guide pages' "Applies to EQ x.y" stamps alone on a release; change one only when
+  that page's content is reviewed against the new version.
 - objc2's debug message-send type check panics on `isEqual:` against Swift-backed NSStrings
   (BOOL encoding 'B' vs 'c'); compare `description` text in tests instead.

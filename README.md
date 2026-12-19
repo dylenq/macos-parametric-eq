@@ -306,7 +306,8 @@ docs/                 the website, served by GitHub Pages
 ## Releasing
 
 1. Set the version in `Cargo.toml` and in `bundle/Info.plist` (`CFBundleShortVersionString`,
-   and raise `CFBundleVersion`), and on the website in `docs/index.html` (the visible version and `softwareVersion`), and `docs/llms.txt` (a hand edit).
+   and raise `CFBundleVersion`), and on the website in `docs/index.html` (the visible version and `softwareVersion`), the
+   `Version` line in the footer of each `docs/*/index.html` guide, and `docs/llms.txt` (a hand edit).
    After changing the site, run `python3 scripts/site-extras.py`: it regenerates the Markdown mirrors, `docs/llms-full.txt` and the `docs/sitemap.xml` `lastmod` dates, and checks `docs/llms.txt`.
 2. Commit, then tag and push the tag: `git tag v0.6.0 && git push origin v0.6.0`.
 3. The [release workflow](.github/workflows/release.yml) checks that the tag matches both
