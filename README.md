@@ -91,12 +91,16 @@ output device and volume keys keep working as usual.
 
 ## Install
 
-1. Download `EQ.zip` from the
-   [latest release](https://github.com/dylenq/macos-parametric-eq/releases/latest) and unzip it.
+1. Download [`EQ.zip`](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
+   from the [latest release](https://github.com/dylenq/macos-parametric-eq/releases/latest) and unzip it.
    Each release comes with `EQ.zip.sha256`; `shasum -a 256 EQ.zip` should print the same checksum.
 2. Move `EQ.app` to Applications and open it.
-3. The app is not notarized by Apple, so macOS blocks the first launch. Open
-   **System Settings > Privacy & Security**, scroll down, and click **Open Anyway**.
+3. The app is not notarized by Apple, so macOS blocks the first launch. Click **Done** on the
+   warning, then open **System Settings > Privacy & Security**, scroll to **Security**, and
+   click **Open Anyway**. You only do this once.
+
+   <img src="docs/open-anyway.png" width="480" alt="The Security section of Privacy & Security in System Settings, saying EQ.app was blocked to protect your Mac, with an Open Anyway button">
+
 4. Allow system audio capture when macOS asks. If you hear nothing, enable EQ under
    **System Settings > Privacy & Security > Screen & System Audio Recording**.
 
