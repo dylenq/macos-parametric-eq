@@ -16,7 +16,7 @@ dirs = "7.0.0"
 eframe = "0.36.2"
 muda = "0.21.2"
 objc2 = "0.6.5"
-objc2-app-kit = { version = "0.3", default-features = false, features = ["NSApplication", "NSColor", "NSColorSpace", "NSResponder", "NSRunningApplication", "objc2-core-foundation"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSApplication", "NSColor", "NSColorSpace", "NSResponder", "NSRunningApplication", "NSWorkspace", "objc2-core-foundation"] }
 objc2-core-audio = "0.3.2"
 objc2-core-audio-types = "0.3.2"
 objc2-core-foundation = "0.3.2"

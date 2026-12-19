@@ -103,6 +103,9 @@ output device and volume keys keep working as usual.
 With [Homebrew](https://brew.sh), `brew install --cask dylenq/tap/eq` does steps 1 and 2
 for you. Steps 3 and 4 still apply.
 
+EQ makes no network connections, so it never checks for updates on its own: **EQ > Check
+for Updates…** opens the latest release in your browser. With Homebrew, `brew upgrade` updates it.
+
 Closing the window leaves EQ running in the menu bar. Quitting the app (⌘Q) restores
 normal audio immediately.
 
@@ -128,12 +131,15 @@ normal audio immediately.
 | Import an AutoEq file | **Presets > Import…**, or drop the `.txt` file on the window |
 | Keep EQ running out of sight | Close the window; reopen it from the menu bar item or the Dock |
 | Start EQ when you log in | **EQ > Open at Login** |
+| Get the newest version | **EQ > Check for Updates…** opens the latest release in your browser |
+| Report a bug | **Help > Report a Problem…** |
 
 ## Troubleshooting
 
 **The status says "Waiting for audio…".** EQ starts processing when something plays. If
 something is playing and it still waits, EQ has not been allowed to capture audio: enable
-it under **System Settings > Privacy & Security > Screen & System Audio Recording**.
+it under **System Settings > Privacy & Security > Screen & System Audio Recording**. After
+a few seconds without sound, the window offers **Open Privacy Settings**, which goes straight there.
 
 **The status says EQ can't process the output's format.** The output is passing encoded
 audio (such as Dolby Digital) through to a receiver. Switch passthrough off, or pick a

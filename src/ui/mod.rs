@@ -16,6 +16,8 @@ const EDITOR_HEIGHT: f32 = 300.0;
 /// Over full scale by less than this still counts as fitting.
 const OVER_THRESHOLD_DB: f32 = 0.05;
 const FULL_MESSAGE: &str = "All 16 bands are in use. Remove one to add another.";
+/// Shown with the hint when no audio arrives, to open the pane where EQ is allowed.
+const PRIVACY_BUTTON: &str = "Open Privacy Settings";
 
 /// The indices of the bands, ascending by frequency. Equal frequencies keep storage order.
 pub(crate) fn bands_by_frequency(bands: &[Band]) -> Vec<usize> {
@@ -66,6 +68,8 @@ pub struct Requests {
     pub sweep_panel: Option<bool>,
     /// Something done with the A/B comparison.
     pub ab: Option<AbRequest>,
+    /// Open the System Settings pane where EQ is allowed to capture system audio.
+    pub open_privacy: bool,
 }
 
 /// What can be asked of the A/B comparison from the window.
@@ -122,14 +126,19 @@ pub fn window(ui: &mut Ui, settings: &mut Settings, selected: &mut Option<usize>
         .show(ui, |ui| {
             controls::top_bar(ui, settings, view, &mut requests);
             if view.silent {
-                ui.label(
-                    RichText::new(
-                        "No audio detected. If something is playing, allow EQ in System \
-                         Settings > Privacy & Security > Screen & System Audio Recording.",
-                    )
-                    .small()
-                    .color(p.secondary),
-                );
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        RichText::new(
+                            "No audio detected. If something is playing, allow EQ in System \
+                             Settings > Privacy & Security > Screen & System Audio Recording.",
+                        )
+                        .small()
+                        .color(p.secondary),
+                    );
+                    if ui.small_button(PRIVACY_BUTTON).clicked() {
+                        requests.open_privacy = true;
+                    }
+                });
             }
         });
     Panel::bottom("bands")
@@ -445,6 +454,52 @@ mod ab_tests {
         // Clicking the side already playing does nothing.
         assert_eq!(click(Some(set(true)), "A"), None);
         assert_eq!(click(Some(set(true)), "\u{00d7}"), Some(AbRequest::Clear));
+    }
+}
+
+#[cfg(test)]
+mod silence_tests {
+    use super::controls::{Level, Status};
+    use super::{PRIVACY_BUTTON, View};
+    use crate::state::Settings;
+    use egui_kittest::Harness;
+    use egui_kittest::kittest::Queryable;
+
+    /// Lays out the window, `silent` or not, and returns whether the button to open the
+    /// privacy settings is there, and whether a click on it asked for them.
+    fn privacy_button(silent: bool) -> (bool, bool) {
+        let mut harness = Harness::builder()
+            .with_size(eframe::egui::vec2(1120.0, 640.0))
+            .build_ui_state(
+                move |ui, (settings, asked): &mut (Settings, bool)| {
+                    let view = View {
+                        level: Level { output_db: -60.0, clipped: false },
+                        status: Status { text: "Waiting for audio…".into(), undo: false },
+                        silent,
+                        sample_rate: 48_000.0,
+                        keys: true,
+                        sweep: None,
+                        sweep_open: false,
+                        sweep_ready: false,
+                        ab: None,
+                    };
+                    *asked |= super::window(ui, settings, &mut None, &view).0.open_privacy;
+                },
+                (Settings::default(), false),
+            );
+        harness.run();
+        let Some(button) = harness.query_by_label(PRIVACY_BUTTON) else {
+            return (false, false);
+        };
+        button.click();
+        harness.run();
+        (true, harness.state().1)
+    }
+
+    #[test]
+    fn silence_offers_the_privacy_settings() {
+        assert_eq!(privacy_button(true), (true, true));
+        assert_eq!(privacy_button(false), (false, false));
     }
 }
 
