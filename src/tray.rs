@@ -46,12 +46,14 @@ impl Tray {
         let show = MenuItem::with_id(Command::ShowWindow.id(), "Show EQ", true, None);
         let login =
             CheckMenuItem::with_id(Command::ToggleLogin.id(), "Open at Login", true, false, None);
+        let updates =
+            MenuItem::with_id(Command::CheckForUpdates.id(), "Check for Updates…", true, None);
         let quit = MenuItem::with_id(Command::Quit.id(), "Quit EQ", true, None);
         let separator = PredefinedMenuItem::separator;
         let menu = Submenu::with_items(
             "EQ",
             true,
-            &[&bypass, &separator(), &show, &login, &separator(), &quit],
+            &[&bypass, &separator(), &show, &login, &updates, &separator(), &quit],
         )?;
         let icon = TrayIconBuilder::new()
             .with_icon_templated(icon())
