@@ -6,9 +6,9 @@ Source: https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/
 
 Several apps can equalize system audio on a Mac. This page lists what each one says about itself, with links, so you can pick the one that fits. It was written by the author of EQ, so read it with that in mind.
 
-Updated 20 December 2026 · Applies to EQ 0.7.1
+Updated 23 December 2026 · Applies to EQ 0.7.1
 
-**How to read this page.** Everything below comes from each project's own page or repository as of 21 November 2026; the SystemEQ details were checked again on 20 December 2026. Prices, versions and features change, so check the linked source before you decide. “See the page” or “see the docs” means we did not find the information there, not that the feature is absent.
+**How to read this page.** Everything below comes from each project's own page or repository as of 21 November 2026; the SystemEQ, eqMac and Boom 3D details were checked again on 23 December 2026, and what SystemEQ does with AutoEq presets was corrected. Prices, versions and features change, so check the linked source before you decide. “See the page” or “see the docs” means we did not find the information there, not that the feature is absent.
 
 ## The comparison
 
@@ -18,8 +18,8 @@ Updated 20 December 2026 · Applies to EQ 0.7.1
 | **eqMac** | System audio processing with an EQ and an app volume mixer. | Basic (bass, mids, treble) and Advanced (10 bands) free; Expert EQ with unlimited bands is Pro | Basic is free; Pro is listed at $3/month, $30/year or $40 lifetime | 10.13 or later, Intel and Apple silicon | [eqmac.app](https://eqmac.app), [repo](https://github.com/bitgapp/eqMac) |
 | **SoundSource** (Rogue Amoeba) | Menu-bar audio control with per-app volume, routing, AirPlay and effects. | 10-band EQ, per app or system-wide; Audio Unit support; headphone EQ | Free limited trial; full version needs a purchased key | Recent macOS versions; see the page | [rogueamoeba.com](https://rogueamoeba.com/soundsource/) |
 | **Sound Control 3** (Static Z) | Per-app volume, effects, routing and hotkeys. | 10 or 31-band graphic EQ, with AutoEq headphone calibrations | Paid; the App Store version is a subscription | See the page | [staticz.com](https://staticz.com/soundcontrol/) |
-| **Boom 3D** | 3D surround, volume booster, per-app volume, radio player and headphone EQ. | 31-band EQ with presets | Paid, with a trial | 11 or later | [globaldelight.com](https://www.globaldelight.com/boom/) |
-| **SystemEQ for Mac** | Free, open-source system-wide equalizer with hearing calibration, room tuning and a visualizer. Uses the process tap on macOS 14.4 and later, and BlackHole before that. | 10 or 31 bands at fixed frequencies; a built-in AutoEq database | Free, GPLv3; Developer ID signed and notarized | 13 or later | [project page](https://denzam.github.io/SystemEQ-for-Mac/) |
+| **Boom 3D** | 3D surround, volume booster, per-app volume, radio player and headphone EQ. | 31-band EQ with presets | Paid, with a trial | 12 or later | [globaldelight.com](https://www.globaldelight.com/boom/) |
+| **SystemEQ for Mac** | Free, open-source system-wide equalizer with hearing calibration, room tuning and a visualizer. Uses the process tap on macOS 14.4 and later, and BlackHole before that. | 10 or 31 bands at fixed frequencies, or an AutoEq preset with its original filters; a built-in AutoEq database | Free, GPLv3; Developer ID signed and notarized | 13 or later | [project page](https://denzam.github.io/SystemEQ-for-Mac/) |
 | **Radioform** | Free, open-source system EQ with its own Core Audio output driver that you select as the output device. | 10-band EQ | Free, GPL-3.0 | See the repo | [GitHub](https://github.com/Torteous44/radioform) |
 | **eqtune** | Command-line equalizer built on Core Audio process taps, like EQ. Its docs say no Developer ID certificate or notarization is required. | Parametric bands and a preamp, with a soft limiter | Free, MIT or Apache-2.0 | See the docs | [docs.rs](https://docs.rs/eqtune) |
 
@@ -31,8 +31,8 @@ SystemEQ is the closest match to EQ: both are free, GPL-3.0 and system-wide, and
 
 |  | EQ | SystemEQ |
 | --- | --- | --- |
-| Bands | Up to 16, each with its own frequency, gain and Q, in five filter types; or a graphic mode with 5, 10, 15 or 31 sliders | 10 or 31 bands at fixed frequencies; you set each band's gain |
-| AutoEq | Imports a ParametricEQ file and applies each filter as written | Built-in database of 8,666 headphone models, fitted to its 10 or 31 bands |
+| Bands | Up to 16, each with its own frequency, gain and Q, in five filter types; or a graphic mode with 5, 10, 15 or 31 sliders | 10 or 31 bands at fixed frequencies when you edit by hand; you set each band's gain |
+| AutoEq | Imports a ParametricEQ file and applies each filter as written | Built-in database of 8,666 headphone models. Compatible presets can be applied with their original filters (since 1.5.0); automatic import fits them to the 10 or 31 bands |
 | Audio capture | Process tap only, on macOS 14.2 and later; never needs a driver | Process tap on macOS 14.4 and later; BlackHole 2ch on 13 to 14.3, and as a fallback |
 | Comparing | Volume-matched A/B of any change: the louder side is turned down to match | A/B comparison of calibration profiles |
 | Finding resonances | Sweep, mark where it rings, and turn a mark into a cut | Resonance Finder sweep, then a corrective notch |
@@ -41,7 +41,7 @@ SystemEQ is the closest match to EQ: both are free, GPL-3.0 and system-wide, and
 | Signing | Ad hoc signed, not notarized: one **Open Anyway** step on first launch | Developer ID signed and notarized since 1.4.6 |
 | macOS | 14.2 or later | 13 or later |
 
-**Pick SystemEQ** if you want a large headphone library built in, room and hearing calibration, a notarized app, or support for macOS 13. **Pick EQ** if you want to place filters freely, apply AutoEq corrections exactly, compare changes at matched loudness, or use an app that never goes online.
+**Pick SystemEQ** if you want a large headphone library built in, room and hearing calibration, a notarized app, or support for macOS 13. **Pick EQ** if you want to place and edit filters freely, compare changes at matched loudness, or use an app that never goes online.
 
 ## Drivers and how each approach works
 
@@ -56,8 +56,8 @@ Drivers are the part people most often ask about, and the sources are uneven. Th
 ## How to choose
 
 - **Per-app control:** a mixer-style app such as SoundSource, Sound Control or eqMac fits better than a single system-wide curve.
-- **Older macOS:** eqMac lists support back to macOS 10.13, and Boom 3D to macOS 11.
-- **Free and open source:** eqMac Basic, SystemEQ, Radioform, eqtune and EQ are all free; check each licence and what it needs installed.
+- **Older macOS:** eqMac lists support back to macOS 10.13, and Boom 3D to macOS 12.
+- **Free and open source:** SystemEQ, Radioform, eqtune and EQ; check each licence and what it needs installed. eqMac Basic is free too, but its public code stops at version 1.3.2.
 - **Headphone corrections:** EQ, SystemEQ and Sound Control all list AutoEq support.
 
 AlternativeTo also keeps a [crowd-sourced list of eqMac alternatives](https://alternativeto.net/software/eqmac/), including FineTune and Sonexis, which we have not reviewed. All product names belong to their respective owners, and this site is not affiliated with any of them.
@@ -66,7 +66,7 @@ AlternativeTo also keeps a [crowd-sourced list of eqMac alternatives](https://al
 
 ### What is a free alternative to eqMac?
 
-EQ is a free, open-source system-wide parametric equalizer for macOS 14.2 and later that needs no driver. SystemEQ for Mac is free too, with fixed 10 or 31-band EQ, a built-in AutoEq library and notarized releases, and supports macOS 13. Radioform is free and installs its own audio driver.
+EQ is a free, open-source system-wide parametric equalizer for macOS 14.2 and later that needs no driver. SystemEQ for Mac is free too, with a 10 or 31-band EQ, a built-in AutoEq library and notarized releases, and supports macOS 13. Radioform is free and installs its own audio driver.
 
 ### Is EQ the only Mac equalizer that works without a driver?
 
