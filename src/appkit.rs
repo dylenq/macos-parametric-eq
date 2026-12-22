@@ -7,6 +7,9 @@ use objc2_foundation::{NSString, NSURL};
 pub const RELEASES_URL: &str = "https://github.com/dylenq/macos-parametric-eq/releases/latest";
 pub const WEBSITE_URL: &str = "https://dylenq.github.io/macos-parametric-eq/";
 pub const NEW_ISSUE_URL: &str = "https://github.com/dylenq/macos-parametric-eq/issues/new";
+/// The notices file online, for a build that is not in a bundle.
+pub const NOTICES_URL: &str =
+    "https://github.com/dylenq/macos-parametric-eq/blob/main/THIRD-PARTY-NOTICES.txt";
 /// Privacy & Security > Screen & System Audio Recording in System Settings, where EQ is
 /// allowed to capture system audio.
 pub const AUDIO_PRIVACY_URL: &str =
@@ -21,6 +24,19 @@ fn app() -> Option<objc2::rc::Retained<NSApplication>> {
 pub fn open_url(url: &str) -> bool {
     NSURL::URLWithString(&NSString::from_str(url))
         .is_some_and(|url| NSWorkspace::sharedWorkspace().openURL(&url))
+}
+
+/// Opens the license notices that scripts/bundle.sh puts in the app. False if they are not there.
+pub fn open_notices() -> bool {
+    let path = std::env::current_exe()
+        .ok()
+        .and_then(|exe| Some(exe.parent()?.parent()?.join("Resources/THIRD-PARTY-NOTICES.txt")))
+        .filter(|path| path.is_file());
+    let Some(path) = path.as_deref().and_then(|path| path.to_str()) else {
+        return false;
+    };
+    let url = NSURL::fileURLWithPath(&NSString::from_str(path));
+    NSWorkspace::sharedWorkspace().openURL(&url)
 }
 
 /// Hides EQ the way ⌘H does, handing the foreground to the app behind it.

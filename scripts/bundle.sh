@@ -40,6 +40,8 @@ else
     echo "actool not found: building with the flat icon only" >&2
 fi
 cp bundle/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
+# The licenses of the crates and fonts in the binary require their notices to come with it.
+cp LICENSE THIRD-PARTY-NOTICES.txt "$app/Contents/Resources/"
 lipo -create -output "$app/Contents/MacOS/eq" \
     target/aarch64-apple-darwin/release/eq \
     target/x86_64-apple-darwin/release/eq

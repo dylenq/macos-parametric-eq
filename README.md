@@ -24,7 +24,7 @@ games and calls, on speakers or headphones. Shape the sound by dragging points o
 frequency-response curve, the way you would in a studio EQ plugin, and hear the change
 immediately.
 
-Unlike most Mac equalizers it does not install a virtual audio device. It uses the
+Unlike many Mac equalizers it does not install a virtual audio device. It uses the
 process tap API Apple added in macOS 14.2, so there is nothing to uninstall and your
 output device and volume keys keep working as usual.
 
@@ -298,6 +298,7 @@ src/dsp/              biquads, the smoothed filter chain and limiter, the graphi
 src/ui/               the window: top bar, curve, band list, sliders, preset sheets, theme
 src/menu.rs, tray.rs  the menu bar and the menu bar item
 scripts/bundle.sh     builds, signs, notarizes and zips the app
+scripts/notices.py    writes THIRD-PARTY-NOTICES.txt from the linked crates and licenses/
 scripts/site-extras.py  generates the site's Markdown mirrors, llms-full.txt and sitemap
 bundle/               Info.plist, entitlements and icons
 docs/                 the website, served by GitHub Pages
@@ -309,6 +310,7 @@ docs/                 the website, served by GitHub Pages
    and raise `CFBundleVersion`), and on the website in `docs/index.html` (the visible version and `softwareVersion`), the
    `Version` line in the footer of each `docs/*/index.html` guide, and `docs/llms.txt` (a hand edit).
    After changing the site, run `python3 scripts/site-extras.py`: it regenerates the Markdown mirrors, `docs/llms-full.txt` and the `docs/sitemap.xml` `lastmod` dates, and checks `docs/llms.txt`.
+   If dependencies changed, run `python3 scripts/notices.py` to update `THIRD-PARTY-NOTICES.txt`, which ships in the app; CI fails while it is out of date.
 2. Commit, then tag and push the tag: `git tag v0.6.0 && git push origin v0.6.0`.
 3. The [release workflow](.github/workflows/release.yml) checks that the tag matches both
    versions, builds `EQ.zip`, and attaches it with its checksum to a draft release, to
@@ -331,4 +333,8 @@ pull request and push to `main`. Dependabot proposes patch updates monthly.
 
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+GPL-3.0-only. See [LICENSE](LICENSE). The crates and fonts built into the app keep their own
+licenses: see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), also under **Help > Licenses** in the app.
+
+Mac, macOS and AirPods are trademarks of Apple Inc., registered in the U.S. and other countries and regions.
+EQ is not affiliated with or endorsed by Apple or any other product named here.

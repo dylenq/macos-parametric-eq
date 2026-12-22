@@ -582,6 +582,11 @@ impl App {
                 }
                 Command::OpenWebsite => _ = self.open(appkit::WEBSITE_URL),
                 Command::ReportProblem => _ = self.open(appkit::NEW_ISSUE_URL),
+                Command::ShowLicenses => {
+                    if !appkit::open_notices() {
+                        self.open(appkit::NOTICES_URL);
+                    }
+                }
                 Command::Undo | Command::Redo => {}
             }
         }

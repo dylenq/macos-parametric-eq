@@ -29,6 +29,7 @@ pub enum Command {
     CheckForUpdates,
     OpenWebsite,
     ReportProblem,
+    ShowLicenses,
 }
 
 /// Menu item id of the preset at an index: "preset:3".
@@ -36,7 +37,7 @@ const PRESET_ID: &str = "preset:";
 
 impl Command {
     /// Every command with a fixed menu item. Presets get theirs as they are created.
-    const FIXED: [Command; 23] = [
+    const FIXED: [Command; 24] = [
         Command::Undo,
         Command::Redo,
         Command::ToggleBypass,
@@ -59,6 +60,7 @@ impl Command {
         Command::CheckForUpdates,
         Command::OpenWebsite,
         Command::ReportProblem,
+        Command::ShowLicenses,
         Command::Quit,
     ];
 
@@ -92,6 +94,7 @@ impl Command {
             Command::CheckForUpdates => "check-for-updates".into(),
             Command::OpenWebsite => "website".into(),
             Command::ReportProblem => "report-problem".into(),
+            Command::ShowLicenses => "licenses".into(),
         }
     }
 
@@ -266,6 +269,7 @@ impl AppMenu {
         let updates = item(Command::CheckForUpdates, "Check for Updates…", None);
         let website = item(Command::OpenWebsite, "EQ Website", None);
         let report = item(Command::ReportProblem, "Report a Problem…", None);
+        let licenses = item(Command::ShowLicenses, "Licenses", None);
 
         let separator = PredefinedMenuItem::separator;
         let app = Submenu::with_items(
@@ -329,7 +333,7 @@ impl AppMenu {
                 &PredefinedMenuItem::close_window(None),
             ],
         )?;
-        let help = Submenu::with_items("Help", true, &[&website, &report])?;
+        let help = Submenu::with_items("Help", true, &[&website, &report, &separator(), &licenses])?;
         let menu = Menu::with_items(&[&app, &edit, &equalizer, &presets, &window, &help])?;
         menu.init_for_nsapp();
         window.set_as_windows_menu_for_nsapp();
