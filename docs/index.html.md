@@ -8,7 +8,7 @@ A free, open-source EQ for every sound your Mac plays: music, browsers, games an
 
 [Download EQ.zip](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
-Version 0.7.1 · macOS 14.2 or later · universal build, developed on Apple silicon · [Release notes and checksum](https://github.com/dylenq/macos-parametric-eq/releases/latest) · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.7.2 · macOS 14.2 or later · universal build, developed on Apple silicon · [Release notes and checksum](https://github.com/dylenq/macos-parametric-eq/releases/latest) · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 Or with Homebrew: `brew install --cask dylenq/tap/eq`
 
@@ -18,7 +18,7 @@ EQ is a Mac equalizer that applies a parametric EQ to all system audio, on speak
 
 It is a true parametric EQ: every band has its own frequency, gain and Q, so an AutoEq headphone correction is applied filter for filter rather than fitted to fixed sliders. A volume-matched A/B lets you hear whether a change is better, not just louder.
 
-Unlike most Mac equalizers it does not install a virtual audio device. It uses the Core Audio process tap API Apple added in macOS 14.2, so there is nothing to uninstall and your output device and volume keys keep working as usual. [See how it works](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/).
+Unlike many Mac equalizers it does not install a virtual audio device. It uses the Core Audio process tap API Apple added in macOS 14.2, so there is nothing to uninstall and your output device and volume keys keep working as usual. [See how it works](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/).
 
 ## Features
 

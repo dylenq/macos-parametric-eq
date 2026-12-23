@@ -34,6 +34,10 @@ jobs:
       - name: Test
         run: cargo test
 
+      # A dependency update has to bring its license notices along: python3 scripts/notices.py
+      - name: License notices
+        run: python3 scripts/notices.py --check
+
       - name: Bundle
         run: ./scripts/bundle.sh
 
@@ -42,3 +46,4 @@ jobs:
           codesign --verify --strict --verbose=2 target/EQ.app
           codesign --display --entitlements - target/EQ.app
           target/EQ.app/Contents/MacOS/eq --version
+          test -s target/EQ.app/Contents/Resources/THIRD-PARTY-NOTICES.txt

@@ -37,7 +37,7 @@
   "applicationCategory": "MultimediaApplication",
   "applicationSubCategory": "Audio equalizer",
   "operatingSystem": "macOS 14.2 or later",
-  "softwareVersion": "0.7.1",
+  "softwareVersion": "0.7.2",
   "isAccessibleForFree": true,
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
   "url": "https://dylenq.github.io/macos-parametric-eq/",
@@ -134,7 +134,7 @@
   <h1>The free system-wide parametric equalizer for Mac</h1>
   <p class="lede">A free, open-source EQ for every sound your Mac plays: music, browsers, games and calls. No audio driver, no kernel extension, no account.</p>
   <a class="cta" href="https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip">Download EQ.zip</a>
-  <p class="meta">Version 0.7.1 · macOS 14.2 or later · universal build, developed on Apple silicon · <a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">Release notes and checksum</a> · <a href="https://github.com/dylenq/macos-parametric-eq">Source on GitHub</a></p>
+  <p class="meta">Version 0.7.2 · macOS 14.2 or later · universal build, developed on Apple silicon · <a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">Release notes and checksum</a> · <a href="https://github.com/dylenq/macos-parametric-eq">Source on GitHub</a></p>
   <p class="meta">Or with Homebrew: <code>brew install --cask dylenq/tap/eq</code></p>
 </header>
 
@@ -143,7 +143,7 @@
 
   <p>EQ is a Mac equalizer that applies a parametric EQ to all system audio, on speakers or headphones. Shape the sound by dragging points on a frequency-response curve, the way you would in a studio EQ plugin, and hear the change immediately.</p>
   <p>It is a true parametric EQ: every band has its own frequency, gain and Q, so an AutoEq headphone correction is applied filter for filter rather than fitted to fixed sliders. A volume-matched A/B lets you hear whether a change is better, not just louder.</p>
-  <p>Unlike most Mac equalizers it does not install a virtual audio device. It uses the Core Audio process tap API Apple added in macOS 14.2, so there is nothing to uninstall and your output device and volume keys keep working as usual. <a href="equalizer-without-blackhole/">See how it works</a>.</p>
+  <p>Unlike many Mac equalizers it does not install a virtual audio device. It uses the Core Audio process tap API Apple added in macOS 14.2, so there is nothing to uninstall and your output device and volume keys keep working as usual. <a href="equalizer-without-blackhole/">See how it works</a>.</p>
 
   <h2>Features</h2>
   <div class="grid">
@@ -196,6 +196,6 @@
 <details><summary>How do I uninstall it?</summary><p>Turn off <b>EQ › Open at Login</b> if you enabled it, quit the app and delete <code>EQ.app</code>. No drivers or background services are installed.</p></details>
 </main>
 
-<footer class="site-footer"><nav aria-label="Footer"><a href="./">Home</a><a href="autoeq-on-mac/">AutoEq on Mac</a><a href="headphone-equalizer-mac/">Headphones</a><a href="equalizer-without-blackhole/">No driver</a><a href="frequency-sweep-headphones/">Frequency sweep</a><a href="eqmac-alternatives/">Alternatives</a><a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">Download</a><a href="https://github.com/dylenq/macos-parametric-eq">Source</a><a href="https://github.com/dylenq/macos-parametric-eq/blob/main/LICENSE">GPL-3.0</a></nav><p>EQ is free software under the GPL-3.0 license. Built in Rust with Core Audio. Not affiliated with Apple or any product named on this site.</p></footer>
+<footer class="site-footer"><nav aria-label="Footer"><a href="./">Home</a><a href="autoeq-on-mac/">AutoEq on Mac</a><a href="headphone-equalizer-mac/">Headphones</a><a href="equalizer-without-blackhole/">No driver</a><a href="frequency-sweep-headphones/">Frequency sweep</a><a href="eqmac-alternatives/">Alternatives</a><a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">Download</a><a href="https://github.com/dylenq/macos-parametric-eq">Source</a><a href="https://github.com/dylenq/macos-parametric-eq/blob/main/LICENSE">GPL-3.0</a></nav><p>EQ is free software under the GPL-3.0 license. Built in Rust with Core Audio. Not affiliated with Apple or any product named on this site. Mac, macOS and AirPods are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
 </body>
 </html>

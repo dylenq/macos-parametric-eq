@@ -20,6 +20,10 @@ System-wide parametric EQ for macOS in Rust (egui/eframe, objc2 Core Audio bindi
   aggregate's output streams differ from the output's, rather than muting the system.
 
 ## Gotchas
+- After a dependency change run `python3 scripts/notices.py` and commit `THIRD-PARTY-NOTICES.txt`
+  (it ships in EQ.app; CI checks it). Dependabot PRs fail CI until this is done.
+- Before publishing a claim about another app on the site, read its CHANGELOG at the latest tag, not only
+  the README and code: the SystemEQ table was wrong once.
 - Edit `bundle/Info.plist` by hand or with sed: PlistBuddy rewrites the whole file's formatting.
 - Leave the guide pages' "Applies to EQ x.y" stamps alone on a release; change one only when
   that page's content is reviewed against the new version.
