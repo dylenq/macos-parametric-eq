@@ -2,7 +2,7 @@
 
 > EQ is a free, open-source (GPL-3.0) system-wide parametric equalizer for macOS 14.2 or later. It applies an EQ to all audio the Mac plays using the Core Audio process tap API, so no virtual audio driver, BlackHole or kernel extension is needed. It has up to 16 parametric bands, a graphic mode, AutoEq and Equalizer APO ParametricEQ.txt import, a separate curve for each output device, a frequency sweep and volume-matched A/B comparison.
 
-Current version 0.7.1. Requires macOS 14.2 or later. Universal build, developed on Apple silicon; the Intel half is untested. The app is not notarized by Apple. It makes no network connections. There is no per-app volume or per-app EQ: one curve applies to everything on the current output.
+Current version 0.7.2. Requires macOS 14.2 or later. Universal build, developed on Apple silicon; the Intel half is untested. The app is not notarized by Apple. It makes no network connections. There is no per-app volume or per-app EQ: one curve applies to everything on the current output.
 
 Features: up to 16 parametric bands (20 Hz to 20 kHz, plus or minus 24 dB, adjustable Q); peak, low shelf, high shelf, low pass and high pass filters; graphic mode with 5, 10, 15 or 31 sliders; bass, treble and balance; built-in and custom presets; clip-protection limiter; menu bar control.
 
@@ -18,7 +18,7 @@ A free, open-source EQ for every sound your Mac plays: music, browsers, games an
 
 [Download EQ.zip](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
-Version 0.7.1 · macOS 14.2 or later · universal build, developed on Apple silicon · [Release notes and checksum](https://github.com/dylenq/macos-parametric-eq/releases/latest) · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.7.2 · macOS 14.2 or later · universal build, developed on Apple silicon · [Release notes and checksum](https://github.com/dylenq/macos-parametric-eq/releases/latest) · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 Or with Homebrew: `brew install --cask dylenq/tap/eq`
 
@@ -219,7 +219,7 @@ Free, open source, no account. macOS 14.2 or later.
 
 [Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
-Version 0.7.1 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.7.2 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 ## More from EQ
 
@@ -316,7 +316,7 @@ Free, open source, no account. macOS 14.2 or later.
 
 [Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
-Version 0.7.1 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.7.2 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 ## More from EQ
 
@@ -395,7 +395,7 @@ Free, open source, no account. macOS 14.2 or later.
 
 [Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
-Version 0.7.1 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.7.2 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 ## More from EQ
 
@@ -468,7 +468,7 @@ Free, open source, no account. macOS 14.2 or later.
 
 [Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
-Version 0.7.1 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.7.2 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 ## More from EQ
 
@@ -547,7 +547,7 @@ Free, open source, no account. macOS 14.2 or later.
 
 [Download EQ for macOS](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
-Version 0.7.1 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.7.2 · universal build, developed on Apple silicon · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 ## More from EQ
 
