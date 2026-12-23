@@ -28,6 +28,10 @@ Unlike many Mac equalizers it does not install a virtual audio device. It uses t
 process tap API Apple added in macOS 14.2, so there is nothing to uninstall and your
 output device and volume keys keep working as usual.
 
+**On Android too:** [Paraband](https://github.com/dylenq/paraband) is a free, open-source
+equalizer for Android 9 and newer, by the same developer. It is in testing on Google Play and
+[needs testers](https://github.com/dylenq/paraband#help-test-paraband-on-google-play).
+
 ## Features
 
 - **System-wide.** One EQ for everything the Mac plays on your output, with no per-app
