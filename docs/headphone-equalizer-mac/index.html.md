@@ -1,16 +1,16 @@
-# A headphone equalizer for Mac, for every output
+# AirPods and headphone equalizer for Mac
 
-> Tune headphones, AirPods or speakers on a Mac with a free system-wide parametric equalizer. Per-output curves, AutoEq import, bass boost, no driver.
+> Free EQ for AirPods and other headphones on a Mac: per-output curves and AutoEq import. Plus Apple's built-in AirPods EQ and when it is enough.
 
 Source: https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/
 
-Set your headphones up once and let the Mac remember. EQ keeps a separate equalizer curve for each output device and switches to it when you do.
+Yes, you can equalize AirPods on a Mac. On macOS 27, AirPods 4 or later, AirPods Pro 2 or later and AirPods Max 2 have a three-band equalizer built in. For other headphones, older AirPods or Macs, or finer control, EQ is a free parametric equalizer for macOS 14.2 and later.
 
-Updated 21 November 2026 · Applies to EQ 0.6.0
+Updated 24 December 2026 · Applies to EQ 0.7.2
 
 ## What it does for headphones
 
-EQ equalizes what plays on your current output device, so it works the same whether that is the built-in speakers, wired headphones or a headset. It is not tied to a particular headphone brand. If macOS lists a device as an output, EQ can equalize what plays on it.
+EQ equalizes what plays on your current output device, so it works the same whether that is the built-in speakers, wired headphones or a headset. It is not tied to a headphone brand. The exceptions are encoded passthrough, such as Dolby Digital to a receiver, and an output another app holds for its exclusive use.
 
 The common jobs:
 
@@ -22,13 +22,29 @@ The common jobs:
 
 ## One curve per output
 
-Speakers and headphones almost never want the same curve. EQ remembers each output's settings and brings them back when you switch to it, so plugging in your headphones does not leave you with the speaker curve. Switching outputs keeps the EQ running. You can turn this off under Equalizer if you prefer a single curve everywhere.
+Speakers and headphones almost never want the same curve. EQ remembers each output's settings and brings them back when you switch to it, so plugging in your headphones does not leave you with the speaker curve. Switching outputs keeps the EQ running. To use one curve everywhere, uncheck **Equalizer › Separate EQ per Output Device** in the menu bar.
 
 ![EQ playing a frequency sweep at 5.2 kHz, with peaks marked at 180 Hz, 2.8 kHz and 7.4 kHz and a narrow cut placed on the 2.8 kHz mark](https://dylenq.github.io/macos-parametric-eq/screenshot-sweep-light.png)
 
-## AirPods and other Bluetooth headphones
+## Apple’s AirPods equalizer
 
-EQ is not specific to AirPods or any other headphone model, and this page makes no promise about particular Bluetooth devices. What EQ does is behaviour at the output: it equalizes what plays on the output macOS is using, and keeps running when you switch outputs. If your AirPods or headset appear as the current output, the EQ applies to them like any other device. EQ is a general-purpose equalizer that covers every output rather than one product.
+The built-in equalizer works on AirPods 4 or later, AirPods Pro 2 or later and AirPods Max 2 ([Apple’s list](https://support.apple.com/en-us/120634)). On a Mac it needs [macOS 27](https://www.cultofmac.com/how-to/airpods-equalizer-how-to) and current AirPods firmware. With the AirPods connected:
+
+1. Open System Settings and click your AirPods in the sidebar.
+2. Click **Audio & Routing**, then **Equalizer**, then **Custom**.
+3. Drag the **Low**, **Mid** and **High** sliders ([Apple’s steps](https://support.apple.com/guide/airpods/customize-eq-te819024i19r/web)).
+
+The setting is stored on the AirPods, so it follows them to your other devices. Choose **Recommended** to turn it off. A Mac equalizer’s changes come on top of it. If three broad sliders are enough, you do not need another app.
+
+No macOS 27? With AirPods Pro 2 or 3 on macOS Sequoia or later, System Settings › Accessibility › Audio › Headphone Accommodations has three tone choices: Balanced Tone, Vocal Range and Brightness ([Apple’s guide](https://support.apple.com/en-us/120634)).
+
+## What a Mac equalizer adds
+
+EQ works with older AirPods and other headphones, lets you choose the frequency, gain and Q of up to 16 bands, and imports AutoEq corrections. Its curve applies only to what plays on this Mac.
+
+## Sound gets worse during calls?
+
+Using the AirPods microphone switches Bluetooth to a lower-quality mode, and no equalizer fixes that. Quit apps that use the headphone microphone and close the Sound page in System Settings. If it still sounds bad, switch the output to the Mac’s speakers and back to the AirPods ([Apple’s steps](https://support.apple.com/en-us/102217)). During a call, you can pick the Mac’s microphone in the calling app, so the AirPods microphone stays unused. EQ itself does not turn the headset microphone on.
 
 ## Protect your ears and your sound
 
@@ -38,17 +54,21 @@ EQ is not specific to AirPods or any other headphone model, and this page makes 
 
 ## Setup in a minute
 
-1. **Install EQ.** Download `EQ.zip` from the latest release, unzip it, move `EQ.app` to Applications and open it. Because the app is not notarized, use **Open Anyway** in System Settings › Privacy & Security the first time, and allow system audio capture when asked.
+1. **Install EQ.** Download `EQ.zip` from the latest release, unzip it, move `EQ.app` to Applications and open it. Because the app is not notarized, click **Done** on the first-launch warning, then **Open Anyway** in System Settings › Privacy & Security, and allow system audio capture when asked.
 2. **Select your headphones as the output.** Choose your headphones as the Mac's output device and play something. EQ follows the output you switch to.
 3. **Shape the sound.** Drag points on the curve, load a preset such as Bass or Vocal, or import an AutoEq file with **Presets › Import…**.
-4. **Check headroom and compare.** Accept the suggested preamp if the top bar shows the boosts running over full scale, then use ⌘B or Set A and ⌥⌘B to compare.
+4. **Check headroom and compare.** If the top bar says **Over by** some dB, click the **Apply** button next to it to set the suggested preamp. Press ⌘B to compare with the original sound, or click **Set A** before a change and press ⌥⌘B after it.
 5. **Save it.** Choose **Save As…** (⇧⌘S) to keep it as a preset. The curve itself is remembered for that output.
 
 ## Frequently asked questions
 
 ### Does EQ work with AirPods?
 
-EQ equalizes what plays on the output macOS is using. If your AirPods are the current output device it applies to them like any other output. EQ is not specific to AirPods or any other model, and nothing here is a promise about Bluetooth behaviour.
+Yes. When your AirPods are the current output device, EQ applies to them like any other output. On macOS 27, newer AirPods also have Apple’s own three-band equalizer.
+
+### Why do AirPods sound bad on calls on my Mac?
+
+Using the AirPods microphone switches Bluetooth to a lower-quality mode, and no equalizer fixes that. Quit apps that use the microphone, or pick the Mac’s microphone as the input.
 
 ### Can I have different EQ settings for speakers and headphones?
 

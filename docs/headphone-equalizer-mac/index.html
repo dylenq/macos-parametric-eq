@@ -6,8 +6,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Headphone and AirPods Equalizer for Mac | EQ</title>
-<meta name="description" content="Tune headphones, AirPods or speakers on a Mac with a free system-wide parametric equalizer. Per-output curves, AutoEq import, bass boost, no driver.">
+<title>AirPods Equalizer for Mac: Free, System-Wide EQ</title>
+<meta name="description" content="Free EQ for AirPods and other headphones on a Mac: per-output curves and AutoEq import. Plus Apple's built-in AirPods EQ and when it is enough.">
 <link rel="canonical" href="https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/">
 <link rel="alternate" type="text/markdown" href="index.html.md">
 <link rel="stylesheet" href="../style.css">
@@ -16,16 +16,16 @@
 <meta name="theme-color" content="#0b1a33">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EQ for macOS">
-<meta property="og:title" content="Headphone and AirPods Equalizer for Mac | EQ">
-<meta property="og:description" content="Tune headphones, AirPods or speakers on a Mac with a free system-wide parametric equalizer. Per-output curves, AutoEq import, bass boost, no driver.">
+<meta property="og:title" content="AirPods Equalizer for Mac: Free, System-Wide EQ">
+<meta property="og:description" content="Free EQ for AirPods and other headphones on a Mac: per-output curves and AutoEq import. Plus Apple's built-in AirPods EQ and when it is enough.">
 <meta property="og:url" content="https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/">
 <meta property="og:image" content="https://dylenq.github.io/macos-parametric-eq/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="EQ, a system-wide parametric equalizer for macOS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Headphone and AirPods Equalizer for Mac | EQ">
-<meta name="twitter:description" content="Tune headphones, AirPods or speakers on a Mac with a free system-wide parametric equalizer. Per-output curves, AutoEq import, bass boost, no driver.">
+<meta name="twitter:title" content="AirPods Equalizer for Mac: Free, System-Wide EQ">
+<meta name="twitter:description" content="Free EQ for AirPods and other headphones on a Mac: per-output curves and AutoEq import. Plus Apple's built-in AirPods EQ and when it is enough.">
 <meta name="twitter:image" content="https://dylenq.github.io/macos-parametric-eq/social-preview.png">
 <script type="application/ld+json">
 {
@@ -51,6 +51,7 @@
 {
   "@context": "https://schema.org",
   "@type": "HowTo",
+  "author": {"@type": "Person", "name": "dylenq", "url": "https://dylenq.github.io/"},
   "name": "How to set up a headphone equalizer on a Mac with EQ",
   "description": "Install EQ, select your headphones as the output, and shape their sound with a curve that is remembered for that output.",
   "step": [
@@ -58,7 +59,7 @@
       "@type": "HowToStep",
       "position": 1,
       "name": "Install EQ",
-      "text": "Download EQ.zip from the latest release, unzip it, move EQ.app to Applications and open it. Because the app is not notarized, use Open Anyway in System Settings › Privacy & Security the first time, and allow system audio capture when asked."
+      "text": "Download EQ.zip from the latest release, unzip it, move EQ.app to Applications and open it. Because the app is not notarized, click Done on the first-launch warning, then Open Anyway in System Settings › Privacy & Security, and allow system audio capture when asked."
     },
     {
       "@type": "HowToStep",
@@ -76,7 +77,7 @@
       "@type": "HowToStep",
       "position": 4,
       "name": "Check headroom and compare",
-      "text": "Accept the suggested preamp if the top bar shows the boosts running over full scale, then use ⌘B or Set A and ⌥⌘B to compare."
+      "text": "If the top bar says Over by some dB, click the Apply button next to it to set the suggested preamp. Press ⌘B to compare with the original sound, or click Set A before a change and press ⌥⌘B after it."
     },
     {
       "@type": "HowToStep",
@@ -97,7 +98,15 @@
       "name": "Does EQ work with AirPods?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "EQ equalizes what plays on the output macOS is using. If your AirPods are the current output device it applies to them like any other output. EQ is not specific to AirPods or any other model, and nothing here is a promise about Bluetooth behaviour."
+        "text": "Yes. When your AirPods are the current output device, EQ applies to them like any other output. On macOS 27, newer AirPods also have Apple’s own three-band equalizer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do AirPods sound bad on calls on my Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Using the AirPods microphone switches Bluetooth to a lower-quality mode, and no equalizer fixes that. Quit apps that use the microphone, or pick the Mac’s microphone as the input."
       }
     },
     {
@@ -129,16 +138,16 @@
 </script>
 </head>
 <body>
-<nav class="site-nav" aria-label="Main"><div class="wrap"><a class="brand" href="../">EQ for macOS</a><a href="../autoeq-on-mac/">AutoEq on Mac</a><a href="../headphone-equalizer-mac/" aria-current="page">Headphones</a><a href="../equalizer-without-blackhole/">No driver</a><a href="../frequency-sweep-headphones/">Frequency sweep</a><a href="../eqmac-alternatives/">Alternatives</a><a class="gh" href="https://github.com/dylenq/macos-parametric-eq">GitHub</a></div></nav>
-<div class="wrap">
+<nav class="site-nav" aria-label="Main"><div class="wrap"><a class="brand" href="../">EQ for macOS</a><a href="../autoeq-on-mac/">AutoEq on Mac</a><a href="../equalizer-apo-for-mac/">Equalizer APO</a><a href="../headphone-equalizer-mac/" aria-current="page">Headphones</a><a href="../equalizer-without-blackhole/">No driver</a><a href="../frequency-sweep-headphones/">Frequency sweep</a><a href="../eqmac-alternatives/">Alternatives</a><a class="gh" href="https://github.com/dylenq/macos-parametric-eq">GitHub</a></div></nav>
+<main class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">EQ for macOS</a> › Headphone equalizer</nav>
 <article>
-<h1>A headphone equalizer for Mac, for every output</h1>
-<p class="lede">Set your headphones up once and let the Mac remember. EQ keeps a separate equalizer curve for each output device and switches to it when you do.</p>
-<p class="updated">Updated 21 November 2026 · Applies to EQ 0.6.0</p>
+<h1>AirPods and headphone equalizer for Mac</h1>
+<p class="lede">Yes, you can equalize AirPods on a Mac. On macOS 27, AirPods 4 or later, AirPods Pro 2 or later and AirPods Max 2 have a three-band equalizer built in. For other headphones, older AirPods or Macs, or finer control, EQ is a free parametric equalizer for macOS 14.2 and later.</p>
+<p class="updated">Updated 24 December 2026 · Applies to EQ 0.7.2</p>
 
 <h2>What it does for headphones</h2>
-<p>EQ equalizes what plays on your current output device, so it works the same whether that is the built-in speakers, wired headphones or a headset. It is not tied to a particular headphone brand. If macOS lists a device as an output, EQ can equalize what plays on it.</p>
+<p>EQ equalizes what plays on your current output device, so it works the same whether that is the built-in speakers, wired headphones or a headset. It is not tied to a headphone brand. The exceptions are encoded passthrough, such as Dolby Digital to a receiver, and an output another app holds for its exclusive use.</p>
 <p>The common jobs:</p>
 <ul>
 <li><b>Correct a known frequency response.</b> Import an <a href="../autoeq-on-mac/">AutoEq correction</a> for your model, or any Equalizer APO <code>ParametricEQ.txt</code> file.</li>
@@ -149,11 +158,24 @@
 </ul>
 
 <h2>One curve per output</h2>
-<p>Speakers and headphones almost never want the same curve. EQ remembers each output's settings and brings them back when you switch to it, so plugging in your headphones does not leave you with the speaker curve. Switching outputs keeps the EQ running. You can turn this off under Equalizer if you prefer a single curve everywhere.</p>
+<p>Speakers and headphones almost never want the same curve. EQ remembers each output's settings and brings them back when you switch to it, so plugging in your headphones does not leave you with the speaker curve. Switching outputs keeps the EQ running. To use one curve everywhere, uncheck <b>Equalizer › Separate EQ per Output Device</b> in the menu bar.</p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="../screenshot-sweep-dark.png"><img src="../screenshot-sweep-light.png" width="2240" height="1280" alt="EQ playing a frequency sweep at 5.2 kHz, with peaks marked at 180 Hz, 2.8 kHz and 7.4 kHz and a narrow cut placed on the 2.8 kHz mark" loading="lazy" decoding="async"></picture>
 
-<h2>AirPods and other Bluetooth headphones</h2>
-<p>EQ is not specific to AirPods or any other headphone model, and this page makes no promise about particular Bluetooth devices. What EQ does is behaviour at the output: it equalizes what plays on the output macOS is using, and keeps running when you switch outputs. If your AirPods or headset appear as the current output, the EQ applies to them like any other device. EQ is a general-purpose equalizer that covers every output rather than one product.</p>
+<h2 id="apple-airpods-eq">Apple’s AirPods equalizer</h2>
+<p>The built-in equalizer works on AirPods 4 or later, AirPods Pro 2 or later and AirPods Max 2 (<a href="https://support.apple.com/en-us/120634">Apple’s list</a>). On a Mac it needs <a href="https://www.cultofmac.com/how-to/airpods-equalizer-how-to">macOS 27</a> and current AirPods firmware. With the AirPods connected:</p>
+<ol>
+<li>Open System Settings and click your AirPods in the sidebar.</li>
+<li>Click <b>Audio &amp; Routing</b>, then <b>Equalizer</b>, then <b>Custom</b>.</li>
+<li>Drag the <b>Low</b>, <b>Mid</b> and <b>High</b> sliders (<a href="https://support.apple.com/guide/airpods/customize-eq-te819024i19r/web">Apple’s steps</a>).</li>
+</ol>
+<p>The setting is stored on the AirPods, so it follows them to your other devices. Choose <b>Recommended</b> to turn it off. A Mac equalizer’s changes come on top of it. If three broad sliders are enough, you do not need another app.</p>
+<p>No macOS 27? With AirPods Pro 2 or 3 on macOS Sequoia or later, System Settings › Accessibility › Audio › Headphone Accommodations has three tone choices: Balanced Tone, Vocal Range and Brightness (<a href="https://support.apple.com/en-us/120634">Apple’s guide</a>).</p>
+
+<h2>What a Mac equalizer adds</h2>
+<p>EQ works with older AirPods and other headphones, lets you choose the frequency, gain and Q of up to 16 bands, and imports AutoEq corrections. Its curve applies only to what plays on this Mac.</p>
+
+<h2 id="calls">Sound gets worse during calls?</h2>
+<p>Using the AirPods microphone switches Bluetooth to a lower-quality mode, and no equalizer fixes that. Quit apps that use the headphone microphone and close the Sound page in System Settings. If it still sounds bad, switch the output to the Mac’s speakers and back to the AirPods (<a href="https://support.apple.com/en-us/102217">Apple’s steps</a>). During a call, you can pick the Mac’s microphone in the calling app, so the AirPods microphone stays unused. EQ itself does not turn the headset microphone on.</p>
 
 <h2>Protect your ears and your sound</h2>
 <ul>
@@ -164,15 +186,16 @@
 
 <h2>Setup in a minute</h2>
 <ol>
-<li><b>Install EQ.</b> Download <code>EQ.zip</code> from the latest release, unzip it, move <code>EQ.app</code> to Applications and open it. Because the app is not notarized, use <b>Open Anyway</b> in System Settings › Privacy &amp; Security the first time, and allow system audio capture when asked.</li>
+<li><b>Install EQ.</b> Download <code>EQ.zip</code> from the latest release, unzip it, move <code>EQ.app</code> to Applications and open it. Because the app is not notarized, click <b>Done</b> on the first-launch warning, then <b>Open Anyway</b> in System Settings › Privacy &amp; Security, and allow system audio capture when asked.</li>
 <li><b>Select your headphones as the output.</b> Choose your headphones as the Mac's output device and play something. EQ follows the output you switch to.</li>
 <li><b>Shape the sound.</b> Drag points on the curve, load a preset such as Bass or Vocal, or import an AutoEq file with <b>Presets › Import…</b>.</li>
-<li><b>Check headroom and compare.</b> Accept the suggested preamp if the top bar shows the boosts running over full scale, then use ⌘B or Set A and ⌥⌘B to compare.</li>
+<li><b>Check headroom and compare.</b> If the top bar says <b>Over by</b> some dB, click the <b>Apply</b> button next to it to set the suggested preamp. Press ⌘B to compare with the original sound, or click <b>Set A</b> before a change and press ⌥⌘B after it.</li>
 <li><b>Save it.</b> Choose <b>Save As…</b> (⇧⌘S) to keep it as a preset. The curve itself is remembered for that output.</li>
 </ol>
 
 <h2>Frequently asked questions</h2>
-<details><summary>Does EQ work with AirPods?</summary><p>EQ equalizes what plays on the output macOS is using. If your AirPods are the current output device it applies to them like any other output. EQ is not specific to AirPods or any other model, and nothing here is a promise about Bluetooth behaviour.</p></details>
+<details><summary>Does EQ work with AirPods?</summary><p>Yes. When your AirPods are the current output device, EQ applies to them like any other output. On macOS 27, newer AirPods also have Apple’s own three-band equalizer.</p></details>
+<details><summary>Why do AirPods sound bad on calls on my Mac?</summary><p>Using the AirPods microphone switches Bluetooth to a lower-quality mode, and no equalizer fixes that. Quit apps that use the microphone, or pick the Mac’s microphone as the input.</p></details>
 <details><summary>Can I have different EQ settings for speakers and headphones?</summary><p>Yes. Each output remembers its own curve and gets it back when you switch to it. You can turn this off under Equalizer to use one curve everywhere.</p></details>
 <details><summary>How do I boost the bass on my Mac?</summary><p>Use the bass control, a shelf at 100 Hz with up to 12 dB of gain, or the built-in Bass preset, or add a low-shelf band. Watch the headroom in the top bar and accept the suggested preamp if the boost runs over full scale.</p></details>
 <details><summary>Does the equalizer change a call on a headset while music plays on the speakers?</summary><p>No. EQ equalizes what plays on the current output. An app you route to another device plays there untouched.</p></details>
@@ -181,7 +204,7 @@
 <p class="meta">Version 0.7.2 · universal build, developed on Apple silicon · <a href="https://github.com/dylenq/macos-parametric-eq">Source on GitHub</a></p></div>
 <h2>More from EQ</h2><ul class="related"><li><a href="../autoeq-on-mac/">AutoEq on Mac</a></li><li><a href="../equalizer-without-blackhole/">No driver</a></li><li><a href="../frequency-sweep-headphones/">Frequency sweep</a></li><li><a href="../eqmac-alternatives/">Alternatives</a></li></ul>
 </article>
-</div>
-<footer class="site-footer"><nav aria-label="Footer"><a href="../">Home</a><a href="../autoeq-on-mac/">AutoEq on Mac</a><a href="../headphone-equalizer-mac/">Headphones</a><a href="../equalizer-without-blackhole/">No driver</a><a href="../frequency-sweep-headphones/">Frequency sweep</a><a href="../eqmac-alternatives/">Alternatives</a><a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">Download</a><a href="https://github.com/dylenq/macos-parametric-eq">Source</a><a href="https://github.com/dylenq/macos-parametric-eq/blob/main/LICENSE">GPL-3.0</a></nav><p>Also by dylenq: <a href="https://dylenq.github.io/paraband/">Paraband, an equalizer for Android</a> · <a href="https://dylenq.github.io/capture-stream/">capture-stream, console streaming to a Mac</a> · <a href="https://dylenq.github.io/">More by dylenq</a></p><p>EQ is free software under the GPL-3.0 license. Built in Rust with Core Audio. Not affiliated with Apple or any product named on this site. Mac, macOS and AirPods are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
+</main>
+<footer class="site-footer"><nav aria-label="Footer"><a href="../">Home</a><a href="../autoeq-on-mac/">AutoEq on Mac</a><a href="../equalizer-apo-for-mac/">Equalizer APO</a><a href="../headphone-equalizer-mac/">Headphones</a><a href="../equalizer-without-blackhole/">No driver</a><a href="../frequency-sweep-headphones/">Frequency sweep</a><a href="../eqmac-alternatives/">Alternatives</a><a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">Download</a><a href="https://github.com/dylenq/macos-parametric-eq">Source</a><a href="https://github.com/dylenq/macos-parametric-eq/blob/main/LICENSE">GPL-3.0</a></nav><p>Also by dylenq: <a href="https://dylenq.github.io/paraband/">Paraband, an equalizer for Android</a> · <a href="https://dylenq.github.io/capture-stream/">capture-stream, console streaming to a Mac</a> · <a href="https://dylenq.github.io/">More by dylenq</a></p><p>EQ is free software under the GPL-3.0 license. Built in Rust with Core Audio. Not affiliated with Apple or any product named on this site. Mac, macOS and AirPods are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
 </body>
 </html>
