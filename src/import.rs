@@ -1,4 +1,4 @@
-use crate::state::{Band, Curve, FilterKind, MAX_BANDS, MAX_GAIN_DB};
+use crate::state::{Band, Curve, FilterKind, MAX_BANDS, MAX_FREQ, MAX_GAIN_DB};
 use std::io::Read;
 use std::path::Path;
 
@@ -27,36 +27,81 @@ fn kind(name: &str) -> Option<FilterKind> {
     }
 }
 
-/// A number as the file writes it. "nan" and "inf" parse as floats, but are not settings.
-fn number(token: &str) -> Option<f32> {
-    token.parse().ok().filter(|v: &f32| v.is_finite())
+/// The settings of a line the way Equalizer APO reads them: a comma is a decimal point.
+/// Some locales group thousands with a no-break space, which an old encoding turns into a
+/// replacement character; between two digits it is dropped.
+fn normalize(settings: &str) -> String {
+    let mut out = String::with_capacity(settings.len());
+    let mut chars = settings.chars().peekable();
+    while let Some(c) = chars.next() {
+        let grouping = matches!(c, '\u{a0}' | '\u{202f}' | '\u{fffd}')
+            && out.ends_with(|c: char| c.is_ascii_digit())
+            && chars.peek().is_some_and(char::is_ascii_digit);
+        if !grouping {
+            out.push(if c == ',' { '.' } else { c });
+        }
+    }
+    out
 }
 
-/// The number after `key`, as in `Fc 105 Hz` or `Gain -2.5 dB`.
-fn value(tokens: &[&str], key: &str) -> Option<f32> {
-    let at = tokens.iter().position(|t| t.eq_ignore_ascii_case(key))?;
-    number(tokens.get(at + 1)?)
+/// Splits the number `text` starts with from what follows it, usually a unit, which may
+/// touch it as in `3dB`.
+fn number(text: &str) -> Option<(&str, &str)> {
+    let end = text.find(|c: char| !matches!(c, '0'..='9' | '+' | '-' | '.' | 'e' | 'E'));
+    let (digits, rest) = text.split_at(end.unwrap_or(text.len()));
+    digits.parse().is_ok_and(f32::is_finite).then_some((digits, rest))
+}
+
+/// What follows each `key` that starts a word.
+fn after<'a>(text: &'a str, key: &'a str) -> impl Iterator<Item = &'a str> {
+    text.match_indices(char::is_whitespace).filter_map(move |(at, space)| {
+        let word = &text[at + space.len()..];
+        let found = word.get(..key.len())?.eq_ignore_ascii_case(key);
+        found.then(|| word[key.len()..].trim_start())
+    })
+}
+
+/// The number after `key`, as in `Gain -2.5 dB`.
+fn value(text: &str, key: &str) -> Option<f32> {
+    after(text, key).find_map(number)?.0.parse().ok()
+}
+
+/// The frequency of `Fc 105 Hz`. Room EQ Wizard groups thousands, and Equalizer APO reads
+/// its `1.000 Hz` as 1000, so this does too wherever that is a frequency a band can have.
+fn frequency(text: &str) -> Option<f32> {
+    let (digits, unit) = after(text, "Fc").find_map(number)?;
+    // `1 000 Hz`, `1'000 Hz` and `1 kHz` are not 1 Hz. Equalizer APO reads none of them.
+    if unit.trim_start().starts_with(|c: char| !c.is_ascii_alphabetic() || matches!(c, 'k' | 'K')) {
+        return None;
+    }
+    let hz: f32 = digits.parse().ok()?;
+    let grouped = digits.split_once('.').is_some_and(|(whole, group)| {
+        !whole.is_empty() && group.len() == 3 && group.bytes().all(|b| b.is_ascii_digit())
+    });
+    Some(if grouped && hz * 1000.0 <= MAX_FREQ { hz * 1000.0 } else { hz })
 }
 
 /// The Q of a bandwidth given in octaves, as in `BW Oct 1.0`.
-fn bandwidth_q(tokens: &[&str]) -> Option<f32> {
-    let at = tokens.iter().position(|t| t.eq_ignore_ascii_case("BW"))?;
-    if !tokens.get(at + 1)?.eq_ignore_ascii_case("Oct") {
-        return None;
-    }
-    let octaves = number(tokens.get(at + 2)?).filter(|&n| n > 0.0)?;
+fn bandwidth_q(text: &str) -> Option<f32> {
+    let octaves = after(text, "BW").find_map(|rest| {
+        let unit = rest.get(..3)?;
+        unit.eq_ignore_ascii_case("Oct").then(|| number(rest[3..].trim_start()))?
+    })?;
+    let octaves: f32 = octaves.0.parse().ok().filter(|&n| n > 0.0)?;
     let ratio = 2f32.powf(octaves);
     Some(ratio.sqrt() / (ratio - 1.0)).filter(|q| q.is_finite())
 }
 
 /// Parses `ON PK Fc 105 Hz Gain 5.5 dB Q 0.70`, the part of a filter line after the colon.
-fn filter(tokens: &[&str]) -> Option<Band> {
-    let mut band = Band::new(kind(tokens.get(1)?)?, value(tokens, "Fc")?);
-    band.enabled = tokens[0].eq_ignore_ascii_case("ON");
+fn filter(text: &str) -> Option<Band> {
+    let mut words = text.split_whitespace();
+    let state = words.next()?;
+    let mut band = Band::new(kind(words.next()?)?, frequency(text)?);
+    band.enabled = state.eq_ignore_ascii_case("ON");
     if band.kind.has_gain() {
-        band.gain_db = value(tokens, "Gain")?;
+        band.gain_db = value(text, "Gain")?;
     }
-    if let Some(q) = value(tokens, "Q").or_else(|| bandwidth_q(tokens)) {
+    if let Some(q) = value(text, "Q").or_else(|| bandwidth_q(text)) {
         band.q = q;
     }
     band.clamp();
@@ -72,15 +117,15 @@ pub fn parse(text: &str) -> Result<Imported, String> {
             continue;
         };
         let head = head.trim().to_ascii_lowercase();
-        let tokens: Vec<&str> = rest.split_whitespace().collect();
+        let settings = normalize(rest);
         if head == "preamp" {
             // Equalizer APO applies each preamp in turn, so they add up.
-            if let Some(db) = tokens.first().and_then(|t| number(t)) {
+            if let Some(db) = number(settings.trim_start()).and_then(|(db, _)| db.parse::<f32>().ok()) {
                 curve.preamp_db += db;
                 recognized = true;
             }
         } else if head.starts_with("filter") {
-            match filter(&tokens) {
+            match filter(&settings) {
                 Some(band) if curve.bands.len() < MAX_BANDS => curve.bands.push(band),
                 _ => skipped += 1,
             }
@@ -252,6 +297,52 @@ Filter 4: ON HSC Fc 10000 Hz Gain -3.0 dB Q 0.70
         assert!((bands[0].q - std::f32::consts::SQRT_2).abs() < 1e-4, "{}", bands[0].q);
         // Q wins when a line gives both.
         assert_eq!(bands[1].q, 2.0);
+    }
+
+    fn band(line: &str) -> Band {
+        let imported = parse(line).unwrap();
+        assert_eq!((imported.curve.bands.len(), imported.skipped), (1, 0), "{line}");
+        imported.curve.bands[0]
+    }
+
+    #[test]
+    fn reads_decimal_commas() {
+        let comma = parse(&AUTOEQ.replace('.', ",")).unwrap();
+        assert_eq!(comma, parse(AUTOEQ).unwrap());
+        let octave = band("Filter 1: ON PK Fc 1000,5 Hz Gain -2,5 dB BW Oct 0,5\n");
+        assert_eq!((octave.freq, octave.gain_db), (1000.5, -2.5));
+        assert!((octave.q - 2.871).abs() < 1e-3, "{}", octave.q);
+    }
+
+    #[test]
+    fn reads_units_and_names_that_touch_the_number() {
+        let spaced = band("Filter 1: ON PK Fc 1000 Hz Gain -3.5 dB Q 1.4\n");
+        assert_eq!(band("Filter 1: ON PK Fc 1000Hz Gain -3.5dB Q 1.4\n"), spaced);
+        assert_eq!(band("Filter 1:ON PK Fc1000Hz Gain-3.5dB Q1.4\n"), spaced);
+        assert_eq!(parse("Preamp:-6,5dB\n").unwrap().curve.preamp_db, -6.5);
+        assert_eq!(band("Filter: ON PK Fc 1e3 Hz Gain -3.5 dB Q 1.4"), spaced);
+        let octave = band("Filter 1: ON PK Fc 1000Hz Gain 3dB BW Oct1\n");
+        assert!((octave.q - std::f32::consts::SQRT_2).abs() < 1e-4);
+    }
+
+    #[test]
+    fn reads_grouped_thousands_in_frequencies() {
+        let freq = |hz: &str| band(&format!("Filter 1: ON PK Fc {hz} Hz Gain 3 dB Q 1\n")).freq;
+        for hz in ["1.000", "1,000", "1\u{a0}000", "1\u{202f}000", "1\u{fffd}000"] {
+            assert_eq!(freq(hz), 1000.0, "{hz}");
+        }
+        assert_eq!((freq("12.500"), freq("20.000")), (12500.0, 20000.0));
+        // Three decimals, not thousands: no band goes up to 63 or 105 kHz.
+        assert_eq!((freq("63.000"), freq("105.250"), freq("1000.000")), (63.0, 105.25, 1000.0));
+        assert_eq!((freq("31.5"), freq("1000.25")), (31.5, 1000.25));
+    }
+
+    #[test]
+    fn skips_frequencies_it_would_misread() {
+        for hz in ["1 000 Hz", "1'000 Hz", "1\u{2019}000 Hz", "1_000 Hz", "1 , 000 Hz", "1 kHz", "1kHz", "Hz", "1.000.000 Hz", "nan Hz"] {
+            let imported = parse(&format!("Filter 1: ON PK Fc {hz} Gain 3 dB Q 1\n")).unwrap();
+            assert_eq!((imported.curve.bands.len(), imported.skipped), (0, 1), "{hz}");
+        }
     }
 
     #[test]
