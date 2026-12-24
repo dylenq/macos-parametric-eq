@@ -10,6 +10,7 @@ Features: up to 16 parametric bands (20 Hz to 20 kHz, plus or minus 24 dB, adjus
 
 - [Home](https://dylenq.github.io/macos-parametric-eq/index.html.md): overview, features, install and FAQ
 - [How to use AutoEq on a Mac](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/index.html.md): import an AutoEq headphone correction
+- [Equalizer APO for Mac](https://dylenq.github.io/macos-parametric-eq/equalizer-apo-for-mac/index.html.md): which config.txt lines import, what is skipped, and other Mac apps that read the format
 - [Headphone and AirPods equalizer for Mac](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/index.html.md): per-output curves, bass, treble, presets
 - [Mac equalizer without BlackHole](https://dylenq.github.io/macos-parametric-eq/equalizer-without-blackhole/index.html.md): how the process tap works and its limits
 - [Frequency sweep guide](https://dylenq.github.io/macos-parametric-eq/frequency-sweep-headphones/index.html.md): find and cut resonances

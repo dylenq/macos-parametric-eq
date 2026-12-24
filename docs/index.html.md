@@ -82,11 +82,30 @@ Light and dark appearance, your accent color, undo and redo, and a full menu bar
 
 ![EQ in graphic mode with ten sliders set to the built-in Vocal preset and the smooth curve they make](https://dylenq.github.io/macos-parametric-eq/screenshot-graphic-light.png)Prefer sliders? Graphic mode has 5, 10, 15 or 31.
 
+## Is it really system-wide?
+
+Yes, for what plays on your current output: music, browsers, games and calls. It does not touch these:
+
+- Audio an app sends to a different device.
+- Encoded passthrough, such as Dolby Digital going to a receiver.
+- An output that another app holds for its exclusive use.
+- Your microphone.
+
+Audio is processed as a stereo mix, so EQ is not for surround playback. There is no per-app EQ. If you need that, use [SoundSource](https://rogueamoeba.com/soundsource/) (paid, with a trial) or [FineTune](https://github.com/ronitsingh10/FineTune) (free, macOS 15 or later).
+
+## AirPods and headphones on a Mac
+
+On macOS 27, AirPods 4 or later, AirPods Pro 2 or later and AirPods Max 2 have Apple’s own Low, Mid and High equalizer in System Settings; if that is enough, use it. EQ is for older AirPods, other headphones, Macs before macOS 27, or control over frequency, gain and Q. [How to equalize AirPods and headphones on a Mac](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/).
+
 ## Guides
 
 ### [How to use AutoEq on a Mac](https://dylenq.github.io/macos-parametric-eq/autoeq-on-mac/)
 
 Get a headphone correction and apply it to all system audio.
+
+### [Equalizer APO for Mac](https://dylenq.github.io/macos-parametric-eq/equalizer-apo-for-mac/)
+
+Which Mac apps read your config.txt, and what EQ imports from it.
 
 ### [Headphone and AirPods EQ](https://dylenq.github.io/macos-parametric-eq/headphone-equalizer-mac/)
 
@@ -113,9 +132,17 @@ A neutral, sourced look at Mac equalizers.
    ![The Security section of Privacy & Security in System Settings, saying “EQ.app” was blocked to protect your Mac, with an Open Anyway button](https://dylenq.github.io/macos-parametric-eq/open-anyway.png)Privacy & Security, Security section, after the first launch.
 4. Allow system audio capture when macOS asks. If you hear nothing, enable EQ under **System Settings › Privacy & Security › Screen & System Audio Recording**; EQ offers a button that opens it when no audio arrives.
 
-With [Homebrew](https://brew.sh), `brew install --cask dylenq/tap/eq` does steps 1 and 2 for you. Steps 3 and 4 still apply. To update, use **EQ › Check for Updates…**, which opens the latest release in your browser, or `brew upgrade`.
+With [Homebrew](https://brew.sh), `brew install --cask dylenq/tap/eq` does steps 1 and 2 for you. Use that full name: the cask is in dylenq’s own tap, and Homebrew 6 and later then [needs no separate `brew trust` step](https://docs.brew.sh/Tap-Trust). Steps 3 and 4 still apply. To update, use **EQ › Check for Updates…**, which opens the latest release in your browser, or `brew upgrade`.
 
 ## Frequently asked questions
+
+### Is there a built-in equalizer on macOS?
+
+Not one for all audio. The Music app has its own equalizer, and on macOS 27 supported AirPods have a three-band one, but macOS has no general equalizer for everything you hear.
+
+### Does it work with AirPods?
+
+Yes. When your AirPods are the current output, EQ applies to what plays on them. It cannot improve the lower quality that Bluetooth uses while the AirPods microphone is in use.
 
 ### Do I need BlackHole, Soundflower or another virtual audio driver?
 

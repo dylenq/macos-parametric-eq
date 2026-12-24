@@ -16,7 +16,7 @@ The sweep in EQ plays through the equalizer, so it also shows what your current 
 
 ## Step by step
 
-1. **Start quietly.** Turn the volume down, then switch on **Sweep**. EQ plays a sine sweep through the equalizer in place of system audio.
+1. **Start quietly.** Turn the volume down, then play something so EQ starts processing, then switch on **Sweep**. EQ plays a sine sweep through the equalizer in place of system audio.
 2. **Set the sweep.** Open the panel with the arrow next to the Sweep switch to choose a logarithmic or linear sweep and set its range, length and level.
 3. **Listen and mark.** Watch the marker move along the curve. When the tone rings, buzzes or jumps out, press Space (or M) to pin that frequency on the curve.
 4. **Cut the peak.** Click a pin to add a narrow cut at that frequency.

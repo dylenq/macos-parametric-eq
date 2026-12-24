@@ -40,7 +40,7 @@ An imported correction is a starting point, not a verdict. In EQ it is an ordina
 
 ## Other equalizers for the same files
 
-The `ParametricEQ.txt` format comes from Equalizer APO, a Windows equalizer, which is why AutoEq publishes it. EQ reads the same format on the Mac. If you are choosing between Mac equalizers, the [comparison page](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/) lists the main options.
+The `ParametricEQ.txt` format comes from Equalizer APO, a Windows equalizer, which is why AutoEq publishes it. EQ reads the same format on the Mac. If you are moving a whole `config.txt` from Windows, see [Equalizer APO for Mac](https://dylenq.github.io/macos-parametric-eq/equalizer-apo-for-mac/). If you are choosing between Mac equalizers, the [comparison page](https://dylenq.github.io/macos-parametric-eq/eqmac-alternatives/) lists the main options.
 
 ## Frequently asked questions
 

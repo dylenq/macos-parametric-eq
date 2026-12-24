@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-FVTM98SK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equalizer APO for Mac: options and your config.txt</title>
+<meta name="description" content="Equalizer APO is Windows only. Mac apps that read its config.txt or ParametricEQ.txt, which lines EQ imports, what it skips, and a worked example.">
+<link rel="canonical" href="https://dylenq.github.io/macos-parametric-eq/equalizer-apo-for-mac/">
+<link rel="alternate" type="text/markdown" href="index.html.md">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<meta name="theme-color" content="#0b1a33">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EQ for macOS">
+<meta property="og:title" content="Equalizer APO for Mac: options and your config.txt">
+<meta property="og:description" content="Equalizer APO is Windows only. Mac apps that read its config.txt or ParametricEQ.txt, which lines EQ imports, what it skips, and a worked example.">
+<meta property="og:url" content="https://dylenq.github.io/macos-parametric-eq/equalizer-apo-for-mac/">
+<meta property="og:image" content="https://dylenq.github.io/macos-parametric-eq/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="EQ, a system-wide parametric equalizer for macOS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Equalizer APO for Mac: options and your config.txt">
+<meta name="twitter:description" content="Equalizer APO is Windows only. Mac apps that read its config.txt or ParametricEQ.txt, which lines EQ imports, what it skips, and a worked example.">
+<meta name="twitter:image" content="https://dylenq.github.io/macos-parametric-eq/social-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "EQ for macOS",
+      "item": "https://dylenq.github.io/macos-parametric-eq/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Equalizer APO for Mac",
+      "item": "https://dylenq.github.io/macos-parametric-eq/equalizer-apo-for-mac/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Equalizer APO for Mac",
+  "description": "Equalizer APO is Windows only. Mac apps that read its config.txt or ParametricEQ.txt, which lines EQ imports, what it skips, and a worked example.",
+  "url": "https://dylenq.github.io/macos-parametric-eq/equalizer-apo-for-mac/",
+  "mainEntityOfPage": "https://dylenq.github.io/macos-parametric-eq/equalizer-apo-for-mac/",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "image": "https://dylenq.github.io/macos-parametric-eq/social-preview.png",
+  "author": {
+    "@type": "Person",
+    "name": "dylenq",
+    "url": "https://dylenq.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there an official Equalizer APO for Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Equalizer APO project is for Windows. Mac apps that read its file format are separate projects."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there Peace for Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Peace is a Windows interface for Equalizer APO and needs Equalizer APO installed. On a Mac, use an equalizer with its own interface and import your filters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my Equalizer APO config.txt on a Mac?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, in part or in full depending on the app. EQ imports the Preamp and Filter lines, up to 16 filters. For Include, per-channel filters, GraphicEQ or convolution, use an app that supports them, such as APOMac."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I import REW filters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if the exported text file has Equalizer APO style Filter lines. EQ counts empty None slots as skipped, but they use none of the 16 places. Check that frequencies have no thousands separator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does AutoEq GraphicEQ.txt work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in EQ. Download the EqualizerAPO ParametricEq file (ParametricEQ.txt) for your headphones instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need BlackHole or another virtual audio driver?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not with EQ. It uses the Core Audio process tap built into macOS 14.2 and later."
+      }
+    }
+  ]
+}
+</script>
+<style>
+pre { background: var(--card); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 14px; line-height: 1.55; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+table.narrow { min-width: 0; }
+@media (max-width: 640px) {
+  table.stack { min-width: 0; display: block; }
+  table.stack thead { display: none; }
+  table.stack tbody, table.stack tr, table.stack td { display: block; }
+  table.stack tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  table.stack td { padding: 2px 0; border: 0; }
+  table.stack td:nth-child(2) { font-weight: 600; }
+  table.narrow th, table.narrow td { padding: 8px 5px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main"><div class="wrap"><a class="brand" href="../">EQ for macOS</a><a href="../autoeq-on-mac/">AutoEq on Mac</a><a href="../equalizer-apo-for-mac/" aria-current="page">Equalizer APO</a><a href="../headphone-equalizer-mac/">Headphones</a><a href="../equalizer-without-blackhole/">No driver</a><a href="../frequency-sweep-headphones/">Frequency sweep</a><a href="../eqmac-alternatives/">Alternatives</a><a class="gh" href="https://github.com/dylenq/macos-parametric-eq">GitHub</a></div></nav>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">EQ for macOS</a> › Equalizer APO for Mac</nav>
+<article>
+<h1>Equalizer APO for Mac</h1>
+<p class="lede">Equalizer APO only runs on Windows, and there is no Mac version. You can still use your filters: EQ, a free Mac equalizer for macOS 14.2 or later, imports the <code>Preamp</code> and <code>Filter</code> lines of a <code>config.txt</code> or <code>ParametricEQ.txt</code> and applies them to all system audio.</p>
+<p class="updated">Updated 24 December 2026 · Applies to EQ 0.7.2</p>
+<p>If your file uses <code>Include</code>, <code>Channel</code>, <code>GraphicEQ</code>, convolution or more than 16 filters, use a different app from the table below. EQ reads only part of the <a href="https://sourceforge.net/p/equalizerapo/wiki/Configuration%20reference/">Equalizer APO configuration language</a>.</p>
+
+<h2>Which Mac app, by what is in your file</h2>
+<div class="table-wrap" role="region" aria-label="Mac apps by config file contents" tabindex="0"><table class="stack" role="table">
+<thead><tr><th scope="col">Your file or need</th><th scope="col">App to try</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><td><code>Preamp</code> and peak, shelf or pass filters, 16 or fewer</td><td><a href="../">EQ</a></td><td>macOS 14.2 or later. Also has a graphic mode and keeps a curve per output.</td></tr>
+<tr><td><code>Include</code>, per-channel filters, <code>Device</code>, <code>If</code>, <code>GraphicEQ</code> or convolution</td><td><a href="https://github.com/mkroplewski/APOMac">APOMac</a></td><td>macOS 15 or later. Runs most of the language, but not VST plugins or loudness correction. The 0.2.0 build is not notarized.</td></tr>
+<tr><td><code>Include</code>, <code>Channel</code>, <code>GraphicEQ</code> or convolution, and your Mac is on macOS 14.2 or later but older than 15</td><td><a href="https://github.com/lazykern/eqx/blob/HEAD/docs/reference.md">eqx</a></td><td>You build it from source, and its authors call it unstable. <code>Device</code> and <code>If</code> are ignored with a report. <code>GraphicEQ</code> is approximated with peak filters.</td></tr>
+<tr><td>More than 16 filters, decimal commas, or you want an unusable line named</td><td><a href="https://github.com/jatinindia/MacEQ">MacEQ</a></td><td>macOS 14.4 or later. 12 filter types, no band limit, accepts decimal commas. Refuses <code>Include</code>, one-ear <code>Channel</code> sections and <code>GraphicEQ</code>, naming the line. Not notarized.</td></tr>
+<tr><td>A headphone profile plus volume for each app</td><td><a href="https://github.com/ronitsingh10/FineTune/blob/main/guide/autoeq.md">FineTune</a></td><td>macOS 15 or later. Imports up to 10 peak and shelf filters per device.</td></tr>
+</tbody>
+</table></div>
+<p class="meta">All of these are free. The notes on other apps come from their documentation, release notes and, for MacEQ, its importer source, read on 24 December 2026. They were not run or tested for this page.</p>
+
+<h2>Bring your file to a Mac</h2>
+<ol>
+<li><b>Copy the file.</b> Equalizer APO's <code>config.txt</code> is normally in <code>C:\Program Files\EqualizerAPO\config</code>. Copy it, or the <code>.txt</code> file with your filters, to the Mac.</li>
+<li><b>Follow any <code>Include</code> lines.</b> EQ does not open included files. Paste the <code>Preamp</code> and <code>Filter</code> lines you want into one <code>.txt</code> file.</li>
+<li><b>Select your output.</b> Make the headphones or speakers the filters are meant for the current Mac output. EQ keeps a curve for each output.</li>
+<li><b>Import.</b> Choose <b>Presets › Import…</b> in EQ, or drop the <code>.txt</code> file on the window.</li>
+<li><b>Read the message.</b> It names the new preset and says how many filters were skipped. It does not mention other ignored lines.</li>
+</ol>
+<p>The preset takes the file name, minus a trailing <code>ParametricEQ</code>. Importing switches EQ to parametric mode, replaces the bands and preamp, and sets bass and treble to 0. Balance and graphic sliders are kept. It never replaces a preset you already have.</p>
+<p>Installing EQ: <a href="https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip">download it</a>, unzip, move it to Applications and open it. It is not notarized, so the first launch needs <b>Open Anyway</b> under System Settings › Privacy &amp; Security. Then allow system audio capture. No audio driver is installed.</p>
+
+<h2>What EQ imports</h2>
+<div class="table-wrap" role="region" aria-label="Lines and values EQ imports" tabindex="0"><table class="narrow">
+<thead><tr><th scope="col">In the file</th><th scope="col">What EQ does</th></tr></thead>
+<tbody>
+<tr><td><code>Preamp: -6 dB</code></td><td>Applies it. Several preamp lines add up, limited to ±24 dB.</td></tr>
+<tr><td><code>PK</code>, <code>PEQ</code></td><td>Peak filter.</td></tr>
+<tr><td><code>LS</code>, <code>LSC</code>, <code>LSQ</code></td><td>Low shelf.</td></tr>
+<tr><td><code>HS</code>, <code>HSC</code>, <code>HSQ</code></td><td>High shelf.</td></tr>
+<tr><td><code>LP</code>, <code>LPQ</code></td><td>Low pass.</td></tr>
+<tr><td><code>HP</code>, <code>HPQ</code></td><td>High pass.</td></tr>
+<tr><td><code>Q</code> or <code>BW Oct</code></td><td>Sets the width. <code>Q</code> wins if both are present. With neither, Q is 0.707.</td></tr>
+<tr><td><code>ON</code>, <code>OFF</code></td><td>An <code>OFF</code> filter arrives disabled and still uses one of the 16 places.</td></tr>
+<tr><td>File encoding and size</td><td>UTF-8, or UTF-16 with a byte order mark. Files over 1 MiB are refused.</td></tr>
+</tbody>
+</table></div>
+<p>Values outside EQ's range are moved to the nearest limit without a message: 20 Hz to 20 kHz, ±24 dB gain, Q 0.1 to 18.</p>
+
+<h2>What is skipped and counted</h2>
+<p>These appear in the "filters skipped" number:</p>
+<ul>
+<li>Other filter types, such as <code>NO</code> (notch), <code>BP</code>, <code>AP</code>, <code>IIR</code>, <code>Modal</code> and <code>None</code>.</li>
+<li>A peak or shelf with no <code>Gain</code>.</li>
+<li>A filter with no readable <code>Fc</code>.</li>
+<li>Every usable filter after the 16th.</li>
+</ul>
+
+<h2>What is ignored without a message</h2>
+<p><code>Include</code>, <code>Device</code>, <code>Channel</code>, <code>Stage</code>, <code>If</code> / <code>Else</code>, <code>Copy</code>, <code>Delay</code>, <code>Convolution</code>, <code>GraphicEQ</code>, <code>Eval</code>, <code>VSTPlugin</code>, <code>LoudnessCorrection</code> and <code># comment</code> lines. Search your file for these before importing.</p>
+<div class="note"><b>Per-channel and per-device files need editing.</b> EQ drops the <code>Channel</code>, <code>Device</code> and <code>If</code> lines but still reads the filters under them. Left and right filters are both applied to both ears, and their preamps add: -3 dB for each side becomes -6 dB. Filters for several devices or branches stack. Delete the sections you do not want.</div>
+<p>A file with no <code>Preamp</code> or <code>Filter</code> lines at all, such as one with only <code>Include</code> or <code>GraphicEQ</code>, gives "No Equalizer APO filters found in that file".</p>
+
+<h2>Check these before importing</h2>
+<ul>
+<li><b>Use a decimal point.</b> Equalizer APO accepts commas. EQ does not: <code>Gain -2,5 dB</code> skips the filter, <code>Q 1,4</code> silently becomes 0.707, and <code>Preamp: -6,5 dB</code> is dropped.</li>
+<li><b>Remove thousands separators.</b> Write <code>1000</code>. EQ reads <code>Fc 1.000 Hz</code> as 1 Hz and raises it to 20 Hz. The same happens with a space inside the number.</li>
+<li><b>Keep a space before the unit.</b> <code>Fc 1000 Hz</code> works, <code>Fc 1000Hz</code> is skipped. So is a peak or shelf written <code>Gain 3dB</code>.</li>
+<li><b>Compare shelves by ear.</b> EQ treats <code>Fc</code> as the middle of a shelf. Equalizer APO treats it as a corner frequency for <code>LS</code> and <code>HS</code> (without the C) when a Q or slope is given, so those can sound different. A shelf with no Q also differs a little.</li>
+<li><b>Slopes are ignored.</b> In <code>LS 6dB</code> or <code>LSC 12 dB</code>, the slope is dropped and Q becomes 0.707 unless the line has a <code>Q</code>.</li>
+</ul>
+
+<h2>Worked example</h2>
+<p>Save this as <code>config.txt</code> and import it:</p>
+<pre tabindex="0"><code># Desk headphones
+Device: Speakers
+Preamp: -6 dB
+Include: extra.txt
+Filter 1: ON LSC Fc 105 Hz Gain 5.5 dB Q 0.70
+Filter 2: ON PK Fc 200 Hz Gain -2.5 dB Q 1.4
+Filter 3: ON PK Fc 3000 Hz Gain 3 dB BW Oct 0.5
+Filter 4: ON NO Fc 60 Hz
+Filter 5: OFF PK Fc 6000 Hz Gain -4 dB Q 4
+Filter 6: ON HSC Fc 10000 Hz Gain -2 dB Q 0.70
+Filter 7: ON None
+GraphicEQ: 20 0; 1000 0</code></pre>
+<p>EQ reports <b>Imported “config”, 2 filters skipped</b>. The preamp is -6 dB, with these five bands:</p>
+<div class="table-wrap" role="region" aria-label="Bands imported from the example" tabindex="0"><table class="narrow">
+<thead><tr><th scope="col">Band</th><th scope="col">Frequency</th><th scope="col">Gain</th><th scope="col">Q</th><th scope="col">State</th></tr></thead>
+<tbody>
+<tr><td>Low shelf</td><td>105 Hz</td><td>+5.5 dB</td><td>0.70</td><td>On</td></tr>
+<tr><td>Peak</td><td>200 Hz</td><td>-2.5 dB</td><td>1.4</td><td>On</td></tr>
+<tr><td>Peak</td><td>3000 Hz</td><td>+3 dB</td><td>2.87 (from 0.5 octave)</td><td>On</td></tr>
+<tr><td>Peak</td><td>6000 Hz</td><td>-4 dB</td><td>4</td><td>Off</td></tr>
+<tr><td>High shelf</td><td>10 kHz</td><td>-2 dB</td><td>0.70</td><td>On</td></tr>
+</tbody>
+</table></div>
+<p>The two skipped filters are the notch and <code>None</code>. The comment, <code>Device</code>, <code>Include</code> and <code>GraphicEQ</code> lines are ignored without a message.</p>
+
+<h2>What Equalizer APO does that EQ cannot</h2>
+<ul>
+<li>Different filters for the left and right channels.</li>
+<li>Several device sections, included files and conditions in one configuration.</li>
+<li>Convolution, <code>GraphicEQ</code> files and VST plugins.</li>
+<li>Delay, and copying or mixing channels.</li>
+<li>Notch, band-pass, all-pass and custom IIR filters.</li>
+<li>More than 16 filters.</li>
+<li>Processing a microphone or other capture device.</li>
+</ul>
+<p>EQ has its own graphic mode with 5, 10, 15 or 31 sliders, but it does not load them from <code>GraphicEQ</code> lines. It also has no export to Equalizer APO format, so keep your original file.</p>
+
+<h2>When EQ is not the right choice</h2>
+<ul>
+<li>Your Mac runs something older than macOS 14.2.</li>
+<li>You need a notarized app. EQ is not notarized.</li>
+<li>You depend on anything in the list above.</li>
+</ul>
+<p>EQ is developed on Apple silicon. The download includes an Intel build, which has not been tested.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Is there an official Equalizer APO for Mac?</summary><p>No. The Equalizer APO project is for Windows. Mac apps that read its file format are separate projects.</p></details>
+<details><summary>Is there Peace for Mac?</summary><p>No. Peace is a Windows interface for Equalizer APO and needs Equalizer APO installed. On a Mac, use an equalizer with its own interface and import your filters.</p></details>
+<details><summary>Can I use my Equalizer APO config.txt on a Mac?</summary><p>Yes, in part or in full depending on the app. EQ imports the Preamp and Filter lines, up to 16 filters. For Include, per-channel filters, GraphicEQ or convolution, use an app that supports them, such as APOMac.</p></details>
+<details><summary>Can I import REW filters?</summary><p>Yes, if the exported text file has Equalizer APO style Filter lines. EQ counts empty None slots as skipped, but they use none of the 16 places. Check that frequencies have no thousands separator.</p></details>
+<details><summary>Does AutoEq GraphicEQ.txt work?</summary><p>Not in EQ. Download the EqualizerAPO ParametricEq file (ParametricEQ.txt) for your headphones instead.</p></details>
+<details><summary>Do I need BlackHole or another virtual audio driver?</summary><p>Not with EQ. It uses the Core Audio process tap built into macOS 14.2 and later.</p></details>
+<div class="cta-box"><p>Free, open source, no account. macOS 14.2 or later.</p>
+<a class="cta" href="https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip">Download EQ for macOS</a>
+<p class="meta">Version 0.7.2 · universal build, developed on Apple silicon · <a href="https://github.com/dylenq/macos-parametric-eq">Source on GitHub</a></p></div>
+<h2>More from EQ</h2><ul class="related"><li><a href="../autoeq-on-mac/">Use an AutoEq headphone profile on a Mac</a></li><li><a href="../eqmac-alternatives/">Compare Mac equalizers</a></li><li><a href="../equalizer-without-blackhole/">A Mac equalizer without BlackHole</a></li><li><a href="../headphone-equalizer-mac/">Equalize headphones and AirPods</a></li></ul>
+</article>
+</main>
+<footer class="site-footer"><nav aria-label="Footer"><a href="../">Home</a><a href="../autoeq-on-mac/">AutoEq on Mac</a><a href="../equalizer-apo-for-mac/">Equalizer APO</a><a href="../headphone-equalizer-mac/">Headphones</a><a href="../equalizer-without-blackhole/">No driver</a><a href="../frequency-sweep-headphones/">Frequency sweep</a><a href="../eqmac-alternatives/">Alternatives</a><a href="https://github.com/dylenq/macos-parametric-eq/releases/latest">Download</a><a href="https://github.com/dylenq/macos-parametric-eq">Source</a><a href="https://github.com/dylenq/macos-parametric-eq/blob/main/LICENSE">GPL-3.0</a></nav><p>Also by dylenq: <a href="https://dylenq.github.io/paraband/">Paraband, an equalizer for Android</a> · <a href="https://dylenq.github.io/capture-stream/">capture-stream, console streaming to a Mac</a> · <a href="https://dylenq.github.io/">More by dylenq</a></p><p>EQ is free software under the GPL-3.0 license. Built in Rust with Core Audio. Not affiliated with Apple or any product named on this site. Mac, macOS and AirPods are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p></footer>
+</body>
+</html>
