@@ -99,7 +99,7 @@
       "name": "Can I import REW filters?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, if the exported text file has Equalizer APO style Filter lines. EQ counts empty None slots as skipped, but they use none of the 16 places. Check that frequencies have no thousands separator."
+        "text": "Yes, if the exported text file has Equalizer APO style Filter lines. EQ counts empty None slots as skipped, but they use none of the 16 places. Frequencies written with a thousands separator, such as 1,000 Hz, are read correctly from EQ 0.7.3."
       }
     },
     {
@@ -143,7 +143,7 @@ table.narrow { min-width: 0; }
 <article>
 <h1>Equalizer APO for Mac</h1>
 <p class="lede">Equalizer APO only runs on Windows, and there is no Mac version. You can still use your filters: EQ, a free Mac equalizer for macOS 14.2 or later, imports the <code>Preamp</code> and <code>Filter</code> lines of a <code>config.txt</code> or <code>ParametricEQ.txt</code> and applies them to all system audio.</p>
-<p class="updated">Updated 24 December 2026 · Applies to EQ 0.7.2</p>
+<p class="updated">Updated 24 December 2026 · Applies to EQ 0.7.3</p>
 <p>If your file uses <code>Include</code>, <code>Channel</code>, <code>GraphicEQ</code>, convolution or more than 16 filters, use a different app from the table below. EQ reads only part of the <a href="https://sourceforge.net/p/equalizerapo/wiki/Configuration%20reference/">Equalizer APO configuration language</a>.</p>
 
 <h2>Which Mac app, by what is in your file</h2>
@@ -153,7 +153,7 @@ table.narrow { min-width: 0; }
 <tr><td><code>Preamp</code> and peak, shelf or pass filters, 16 or fewer</td><td><a href="../">EQ</a></td><td>macOS 14.2 or later. Also has a graphic mode and keeps a curve per output.</td></tr>
 <tr><td><code>Include</code>, per-channel filters, <code>Device</code>, <code>If</code>, <code>GraphicEQ</code> or convolution</td><td><a href="https://github.com/mkroplewski/APOMac">APOMac</a></td><td>macOS 15 or later. Runs most of the language, but not VST plugins or loudness correction. The 0.2.0 build is not notarized.</td></tr>
 <tr><td><code>Include</code>, <code>Channel</code>, <code>GraphicEQ</code> or convolution, and your Mac is on macOS 14.2 or later but older than 15</td><td><a href="https://github.com/lazykern/eqx/blob/HEAD/docs/reference.md">eqx</a></td><td>You build it from source, and its authors call it unstable. <code>Device</code> and <code>If</code> are ignored with a report. <code>GraphicEQ</code> is approximated with peak filters.</td></tr>
-<tr><td>More than 16 filters, decimal commas, or you want an unusable line named</td><td><a href="https://github.com/jatinindia/MacEQ">MacEQ</a></td><td>macOS 14.4 or later. 12 filter types, no band limit, accepts decimal commas. Refuses <code>Include</code>, one-ear <code>Channel</code> sections and <code>GraphicEQ</code>, naming the line. Not notarized.</td></tr>
+<tr><td>More than 16 filters, or you want an unusable line named</td><td><a href="https://github.com/jatinindia/MacEQ">MacEQ</a></td><td>macOS 14.4 or later. 12 filter types, no band limit. Refuses <code>Include</code>, one-ear <code>Channel</code> sections and <code>GraphicEQ</code>, naming the line. Not notarized.</td></tr>
 <tr><td>A headphone profile plus volume for each app</td><td><a href="https://github.com/ronitsingh10/FineTune/blob/main/guide/autoeq.md">FineTune</a></td><td>macOS 15 or later. Imports up to 10 peak and shelf filters per device.</td></tr>
 </tbody>
 </table></div>
@@ -203,9 +203,8 @@ table.narrow { min-width: 0; }
 
 <h2>Check these before importing</h2>
 <ul>
-<li><b>Use a decimal point.</b> Equalizer APO accepts commas. EQ does not: <code>Gain -2,5 dB</code> skips the filter, <code>Q 1,4</code> silently becomes 0.707, and <code>Preamp: -6,5 dB</code> is dropped.</li>
-<li><b>Remove thousands separators.</b> Write <code>1000</code>. EQ reads <code>Fc 1.000 Hz</code> as 1 Hz and raises it to 20 Hz. The same happens with a space inside the number.</li>
-<li><b>Keep a space before the unit.</b> <code>Fc 1000 Hz</code> works, <code>Fc 1000Hz</code> is skipped. So is a peak or shelf written <code>Gain 3dB</code>.</li>
+<li><b>Decimal commas work.</b> EQ reads <code>Gain -2,5 dB</code> as -2.5 dB, as Equalizer APO does. Units may touch the number, as in <code>1000Hz</code> or <code>3dB</code>. Both need EQ 0.7.3 or later. Older versions skip those filters, or drop the preamp or Q without a message.</li>
+<li><b>Look at frequencies with a thousands separator.</b> EQ reads <code>Fc 1.000 Hz</code> and <code>Fc 1,000 Hz</code> as 1000 Hz, the way Room EQ Wizard writes them. A frequency with an ordinary space, <code>1 000 Hz</code>, or in kHz, <code>1 kHz</code>, is skipped and counted. Write <code>1000 Hz</code>.</li>
 <li><b>Compare shelves by ear.</b> EQ treats <code>Fc</code> as the middle of a shelf. Equalizer APO treats it as a corner frequency for <code>LS</code> and <code>HS</code> (without the C) when a Q or slope is given, so those can sound different. A shelf with no Q also differs a little.</li>
 <li><b>Slopes are ignored.</b> In <code>LS 6dB</code> or <code>LSC 12 dB</code>, the slope is dropped and Q becomes 0.707 unless the line has a <code>Q</code>.</li>
 </ul>
@@ -261,12 +260,12 @@ GraphicEQ: 20 0; 1000 0</code></pre>
 <details><summary>Is there an official Equalizer APO for Mac?</summary><p>No. The Equalizer APO project is for Windows. Mac apps that read its file format are separate projects.</p></details>
 <details><summary>Is there Peace for Mac?</summary><p>No. Peace is a Windows interface for Equalizer APO and needs Equalizer APO installed. On a Mac, use an equalizer with its own interface and import your filters.</p></details>
 <details><summary>Can I use my Equalizer APO config.txt on a Mac?</summary><p>Yes, in part or in full depending on the app. EQ imports the Preamp and Filter lines, up to 16 filters. For Include, per-channel filters, GraphicEQ or convolution, use an app that supports them, such as APOMac.</p></details>
-<details><summary>Can I import REW filters?</summary><p>Yes, if the exported text file has Equalizer APO style Filter lines. EQ counts empty None slots as skipped, but they use none of the 16 places. Check that frequencies have no thousands separator.</p></details>
+<details><summary>Can I import REW filters?</summary><p>Yes, if the exported text file has Equalizer APO style Filter lines. EQ counts empty None slots as skipped, but they use none of the 16 places. Frequencies written with a thousands separator, such as 1,000 Hz, are read correctly from EQ 0.7.3.</p></details>
 <details><summary>Does AutoEq GraphicEQ.txt work?</summary><p>Not in EQ. Download the EqualizerAPO ParametricEq file (ParametricEQ.txt) for your headphones instead.</p></details>
 <details><summary>Do I need BlackHole or another virtual audio driver?</summary><p>Not with EQ. It uses the Core Audio process tap built into macOS 14.2 and later.</p></details>
 <div class="cta-box"><p>Free, open source, no account. macOS 14.2 or later.</p>
 <a class="cta" href="https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip">Download EQ for macOS</a>
-<p class="meta">Version 0.7.2 · universal build, developed on Apple silicon · <a href="https://github.com/dylenq/macos-parametric-eq">Source on GitHub</a></p></div>
+<p class="meta">Version 0.7.3 · universal build, developed on Apple silicon · <a href="https://github.com/dylenq/macos-parametric-eq">Source on GitHub</a></p></div>
 <h2>More from EQ</h2><ul class="related"><li><a href="../autoeq-on-mac/">Use an AutoEq headphone profile on a Mac</a></li><li><a href="../eqmac-alternatives/">Compare Mac equalizers</a></li><li><a href="../equalizer-without-blackhole/">A Mac equalizer without BlackHole</a></li><li><a href="../headphone-equalizer-mac/">Equalize headphones and AirPods</a></li></ul>
 </article>
 </main>
