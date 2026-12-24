@@ -70,8 +70,8 @@ fn value(text: &str, key: &str) -> Option<f32> {
 /// its `1.000 Hz` as 1000, so this does too wherever that is a frequency a band can have.
 fn frequency(text: &str) -> Option<f32> {
     let (digits, unit) = after(text, "Fc").find_map(number)?;
-    // `1 000 Hz` and `1 kHz` are not 1 Hz. Equalizer APO reads neither.
-    if unit.trim_start().starts_with(|c: char| c.is_ascii_digit() || matches!(c, 'k' | 'K')) {
+    // `1 000 Hz`, `1'000 Hz` and `1 kHz` are not 1 Hz. Equalizer APO reads none of them.
+    if unit.trim_start().starts_with(|c: char| !c.is_ascii_alphabetic() || matches!(c, 'k' | 'K')) {
         return None;
     }
     let hz: f32 = digits.parse().ok()?;
@@ -339,7 +339,7 @@ Filter 4: ON HSC Fc 10000 Hz Gain -3.0 dB Q 0.70
 
     #[test]
     fn skips_frequencies_it_would_misread() {
-        for hz in ["1 000 Hz", "1 kHz", "1kHz", "Hz", "1.000.000 Hz", "nan Hz"] {
+        for hz in ["1 000 Hz", "1'000 Hz", "1\u{2019}000 Hz", "1_000 Hz", "1 , 000 Hz", "1 kHz", "1kHz", "Hz", "1.000.000 Hz", "nan Hz"] {
             let imported = parse(&format!("Filter 1: ON PK Fc {hz} Gain 3 dB Q 1\n")).unwrap();
             assert_eq!((imported.curve.bands.len(), imported.skipped), (0, 1), "{hz}");
         }

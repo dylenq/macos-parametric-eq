@@ -70,7 +70,7 @@ A file with no `Preamp` or `Filter` lines at all, such as one with only `Include
 ## Check these before importing
 
 - **Decimal commas work.** EQ reads `Gain -2,5 dB` as -2.5 dB, as Equalizer APO does. Units may touch the number, as in `1000Hz` or `3dB`. Both need EQ 0.7.3 or later. Older versions skip those filters, or drop the preamp or Q without a message.
-- **Look at frequencies with a thousands separator.** EQ reads `Fc 1.000 Hz` and `Fc 1,000 Hz` as 1000 Hz, the way Room EQ Wizard writes them. A frequency with an ordinary space, `1 000 Hz`, or in kHz, `1 kHz`, is skipped and counted. Write `1000 Hz`.
+- **Look at frequencies with a thousands separator.** EQ reads `Fc 1.000 Hz` and `Fc 1,000 Hz` as 1000 Hz, the way Room EQ Wizard writes them. A frequency written `1 000 Hz` with an ordinary space, `1'000 Hz` or `1 kHz` is skipped and counted. Write `1000 Hz`.
 - **Compare shelves by ear.** EQ treats `Fc` as the middle of a shelf. Equalizer APO treats it as a corner frequency for `LS` and `HS` (without the C) when a Q or slope is given, so those can sound different. A shelf with no Q also differs a little.
 - **Slopes are ignored.** In `LS 6dB` or `LSC 12 dB`, the slope is dropped and Q becomes 0.707 unless the line has a `Q`.
 

@@ -204,7 +204,7 @@ table.narrow { min-width: 0; }
 <h2>Check these before importing</h2>
 <ul>
 <li><b>Decimal commas work.</b> EQ reads <code>Gain -2,5 dB</code> as -2.5 dB, as Equalizer APO does. Units may touch the number, as in <code>1000Hz</code> or <code>3dB</code>. Both need EQ 0.7.3 or later. Older versions skip those filters, or drop the preamp or Q without a message.</li>
-<li><b>Look at frequencies with a thousands separator.</b> EQ reads <code>Fc 1.000 Hz</code> and <code>Fc 1,000 Hz</code> as 1000 Hz, the way Room EQ Wizard writes them. A frequency with an ordinary space, <code>1 000 Hz</code>, or in kHz, <code>1 kHz</code>, is skipped and counted. Write <code>1000 Hz</code>.</li>
+<li><b>Look at frequencies with a thousands separator.</b> EQ reads <code>Fc 1.000 Hz</code> and <code>Fc 1,000 Hz</code> as 1000 Hz, the way Room EQ Wizard writes them. A frequency written <code>1 000 Hz</code> with an ordinary space, <code>1'000 Hz</code> or <code>1 kHz</code> is skipped and counted. Write <code>1000 Hz</code>.</li>
 <li><b>Compare shelves by ear.</b> EQ treats <code>Fc</code> as the middle of a shelf. Equalizer APO treats it as a corner frequency for <code>LS</code> and <code>HS</code> (without the C) when a Q or slope is given, so those can sound different. A shelf with no Q also differs a little.</li>
 <li><b>Slopes are ignored.</b> In <code>LS 6dB</code> or <code>LSC 12 dB</code>, the slope is dropped and Q becomes 0.707 unless the line has a <code>Q</code>.</li>
 </ul>
