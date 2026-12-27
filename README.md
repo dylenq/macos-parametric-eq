@@ -138,6 +138,7 @@ normal audio immediately.
 | Update the current preset | ⌘S |
 | Import an AutoEq file | **Presets > Import…**, or drop the `.txt` file on the window |
 | Keep EQ running out of sight | Close the window; reopen it from the menu bar item or the Dock |
+| Take EQ out of the Dock while its window is closed | **EQ > Hide Dock Icon When Closed**, also in the menu bar item |
 | Start EQ when you log in | **EQ > Open at Login** |
 | Get the newest version | **EQ > Check for Updates…** opens the latest release in your browser |
 | Report a bug | **Help > Report a Problem…** |

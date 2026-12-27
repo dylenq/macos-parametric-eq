@@ -1,5 +1,8 @@
 use objc2::MainThreadMarker;
-use objc2_app_kit::{NSApplication, NSApplicationActivationOptions, NSRunningApplication, NSWorkspace};
+use objc2_app_kit::{
+    NSApplication, NSApplicationActivationOptions, NSApplicationActivationPolicy, NSRunningApplication,
+    NSWorkspace,
+};
 use objc2_foundation::{NSString, NSURL};
 
 /// The newest release, where an update is downloaded. EQ itself makes no network
@@ -51,6 +54,15 @@ pub fn activate() {
     if let Some(app) = app() {
         app.activate();
     }
+}
+
+/// Puts EQ in the Dock and the app switcher, or takes it out of both. False if macOS refused.
+pub fn set_in_dock(shown: bool) -> bool {
+    let policy = match shown {
+        true => NSApplicationActivationPolicy::Regular,
+        false => NSApplicationActivationPolicy::Accessory,
+    };
+    app().is_some_and(|app| app.setActivationPolicy(policy))
 }
 
 /// True while EQ is the foreground app, as it becomes when its Dock icon is clicked.
