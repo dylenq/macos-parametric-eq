@@ -18,6 +18,7 @@ use dsp::chain::ChainParams;
 use state::Settings;
 use std::fs::{File, TryLockError};
 use std::time::Duration;
+use winit::platform::macos::{ActivationPolicy, EventLoopBuilderExtMacOS};
 
 const USAGE: &str = "\
 Usage: eq [option]
@@ -191,6 +192,7 @@ fn window() {
         }
     };
     let (settings, problem) = Settings::load();
+    let (hidden, out_of_dock) = (settings.window_hidden, settings.out_of_dock());
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("EQ")
@@ -200,7 +202,15 @@ fn window() {
             .with_fullsize_content_view(true)
             .with_titlebar_shown(false)
             // Closed to the menu bar last time, so it starts there.
-            .with_visible(!settings.window_hidden),
+            .with_visible(!hidden),
+        event_loop_builder: Some(Box::new(move |builder| {
+            // EQ coming to the foreground shows its window. Closed to the menu bar and started
+            // at login it must not go there by itself; opened by hand, macOS puts it there.
+            builder.with_activate_ignoring_other_apps(!hidden);
+            if out_of_dock {
+                builder.with_activation_policy(ActivationPolicy::Accessory);
+            }
+        })),
         ..Default::default()
     };
     if let Err(error) = eframe::run_native(

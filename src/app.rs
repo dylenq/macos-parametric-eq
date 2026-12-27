@@ -112,6 +112,8 @@ pub struct App {
     /// Another app has been in front since the window was hidden, so EQ coming to the
     /// foreground again means the user asked for it, from the Dock for instance.
     left_foreground: bool,
+    /// EQ is out of the Dock and the app switcher.
+    out_of_dock: bool,
     quitting: bool,
     /// The sweep parameter panel is open.
     sweep_open: bool,
@@ -125,6 +127,8 @@ impl App {
             hidden: settings.window_hidden,
             // Opening the app by hand puts it in front, which shows the window at once.
             left_foreground: true,
+            // As main launched it.
+            out_of_dock: settings.out_of_dock(),
             quitting: false,
             open_at_login: login::enabled(),
             settings,
@@ -456,6 +460,8 @@ impl App {
         self.hidden = false;
         self.settings.window_hidden = false;
         self.mark_changed();
+        // Before the window comes back, so that its menus do too.
+        self.sync_dock();
         ctx.send_viewport_cmd(ViewportCommand::Visible(true));
         ctx.send_viewport_cmd(ViewportCommand::Focus);
         appkit::activate();
@@ -469,6 +475,16 @@ impl App {
         self.mark_changed();
         ctx.send_viewport_cmd(ViewportCommand::Visible(false));
         appkit::hide();
+    }
+
+    /// Takes EQ out of the Dock while its window is closed, if that is what the user chose.
+    /// Without the menu bar item there would be no way left to reach it, so it stays.
+    fn sync_dock(&mut self) {
+        let out = self.settings.out_of_dock()
+            && self.menu.as_ref().is_some_and(AppMenu::has_menu_bar_item);
+        if out != self.out_of_dock && appkit::set_in_dock(!out) {
+            self.out_of_dock = out;
+        }
     }
 
     fn toggle_login(&mut self) {
@@ -565,6 +581,13 @@ impl App {
                 }
                 Command::ShowWindow => self.show_window(ctx),
                 Command::ToggleLogin => self.toggle_login(),
+                Command::ToggleDockIcon => {
+                    self.settings.hide_dock_icon = !self.settings.hide_dock_icon;
+                    // Nothing else shows that the choice took, as the window is open.
+                    if self.settings.hide_dock_icon && !self.hidden {
+                        self.notify("EQ will leave the Dock when you close its window. Reopen it from the menu bar");
+                    }
+                }
                 Command::Quit => {
                     self.quitting = true;
                     self.save();
@@ -654,6 +677,7 @@ impl App {
             can_save_preset: own.is_some() && self.settings.is_modified(),
             can_change_preset: own.is_some(),
             open_at_login: self.open_at_login,
+            hide_dock_icon: self.settings.hide_dock_icon,
             can_compare: self.ab.is_some(),
         });
     }
@@ -725,6 +749,7 @@ impl eframe::App for App {
         }
         let pointer_down = !self.hidden && ctx.input(|i| i.pointer.any_down());
         self.run_commands(ctx, pointer_down);
+        self.sync_dock();
         self.sync_menu(ctx);
         // A moving meter needs a steady frame rate. Otherwise only the device poll and the
         // timed messages need waking for: input and menu choices wake the app themselves.

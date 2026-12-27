@@ -520,6 +520,9 @@ pub struct Settings {
     /// Whether the window was closed, leaving EQ in the menu bar, when it last ran.
     #[serde(default)]
     pub window_hidden: bool,
+    /// Whether EQ leaves the Dock and the app switcher while its window is closed.
+    #[serde(default)]
+    pub hide_dock_icon: bool,
     /// Peaks marked during sweeps, in Hz, for each output device by UID: they belong to
     /// the speakers or headphones that rang, whether or not each device keeps its own curve.
     #[serde(default)]
@@ -564,6 +567,7 @@ impl Default for Settings {
             current_device: None,
             devices: BTreeMap::new(),
             window_hidden: false,
+            hide_dock_icon: false,
             marks: BTreeMap::new(),
         }
     }
@@ -697,6 +701,11 @@ impl Settings {
         for device in self.devices.values_mut() {
             visit(&mut device.active_preset);
         }
+    }
+
+    /// Whether EQ belongs out of the Dock now: only while its window is closed.
+    pub fn out_of_dock(&self) -> bool {
+        self.hide_dock_icon && self.window_hidden
     }
 
     /// Records that `uid` is now the output device. With `per_device` on, the outgoing
@@ -929,6 +938,7 @@ mod tests {
         assert!(settings.eq.clip_protection);
         assert!(settings.presets.is_empty());
         assert!(settings.per_device);
+        assert!(!settings.hide_dock_icon);
     }
 
     #[test]
@@ -943,6 +953,16 @@ mod tests {
         assert_eq!(settings.active_index(), Some(user(0)));
         assert!(settings.switch_device("hp"));
         assert_eq!(settings.eq.preamp_db, -2.0);
+    }
+
+    #[test]
+    fn leaves_the_dock_only_while_the_window_is_closed() {
+        for (hide_dock_icon, window_hidden) in [(false, false), (false, true), (true, false), (true, true)] {
+            let settings = Settings { hide_dock_icon, window_hidden, ..Settings::default() };
+            assert_eq!(settings.out_of_dock(), hide_dock_icon && window_hidden);
+            let saved = Settings::parse(&serde_json::to_vec(&settings).unwrap()).unwrap();
+            assert_eq!((saved.hide_dock_icon, saved.window_hidden), (hide_dock_icon, window_hidden));
+        }
     }
 
     #[test]

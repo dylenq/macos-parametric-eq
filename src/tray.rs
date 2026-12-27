@@ -1,4 +1,4 @@
-use crate::menu::{Command, MenuState, PresetItems};
+use crate::menu::{Command, HIDE_DOCK_ICON, MenuState, PresetItems};
 use muda::{CheckMenuItem, MenuItem, PredefinedMenuItem, Submenu};
 use tray_icon::{Icon, TrayIcon, TrayIconBuilder};
 
@@ -14,6 +14,7 @@ pub struct Tray {
     bypass: CheckMenuItem,
     presets: PresetItems,
     login: CheckMenuItem,
+    hide_dock_icon: CheckMenuItem,
 }
 
 /// Three sliders at different heights, drawn as a template image so the system colors it.
@@ -46,6 +47,8 @@ impl Tray {
         let show = MenuItem::with_id(Command::ShowWindow.id(), "Show EQ", true, None);
         let login =
             CheckMenuItem::with_id(Command::ToggleLogin.id(), "Open at Login", true, false, None);
+        let hide_dock_icon =
+            CheckMenuItem::with_id(Command::ToggleDockIcon.id(), HIDE_DOCK_ICON, true, false, None);
         let updates =
             MenuItem::with_id(Command::CheckForUpdates.id(), "Check for Updates…", true, None);
         let quit = MenuItem::with_id(Command::Quit.id(), "Quit EQ", true, None);
@@ -53,7 +56,7 @@ impl Tray {
         let menu = Submenu::with_items(
             "EQ",
             true,
-            &[&bypass, &separator(), &show, &login, &updates, &separator(), &quit],
+            &[&bypass, &separator(), &show, &login, &hide_dock_icon, &updates, &separator(), &quit],
         )?;
         let icon = TrayIconBuilder::new()
             .with_icon_templated(icon())
@@ -66,6 +69,7 @@ impl Tray {
             bypass,
             presets: PresetItems::default(),
             login,
+            hide_dock_icon,
         })
     }
 
@@ -76,5 +80,6 @@ impl Tray {
         self.presets.check(state.active_preset);
         self.bypass.set_checked(state.bypass);
         self.login.set_checked(state.open_at_login);
+        self.hide_dock_icon.set_checked(state.hide_dock_icon);
     }
 }

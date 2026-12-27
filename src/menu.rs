@@ -20,6 +20,8 @@ pub enum Command {
     Preset(PresetAction),
     ShowWindow,
     ToggleLogin,
+    /// Leave the Dock while the window is closed.
+    ToggleDockIcon,
     Quit,
     /// Remember the current sound as A.
     SetAbReference,
@@ -32,12 +34,15 @@ pub enum Command {
     ShowLicenses,
 }
 
+/// In the EQ menu and the menu bar item, which is the only one left once it takes effect.
+pub const HIDE_DOCK_ICON: &str = "Hide Dock Icon When Closed";
+
 /// Menu item id of the preset at an index: "preset:3".
 const PRESET_ID: &str = "preset:";
 
 impl Command {
     /// Every command with a fixed menu item. Presets get theirs as they are created.
-    const FIXED: [Command; 24] = [
+    const FIXED: [Command; 25] = [
         Command::Undo,
         Command::Redo,
         Command::ToggleBypass,
@@ -55,6 +60,7 @@ impl Command {
         Command::Preset(PresetAction::Import),
         Command::ShowWindow,
         Command::ToggleLogin,
+        Command::ToggleDockIcon,
         Command::SetAbReference,
         Command::ToggleAb,
         Command::CheckForUpdates,
@@ -88,6 +94,7 @@ impl Command {
             Command::Preset(PresetAction::Import) => "import-preset".into(),
             Command::ShowWindow => "show".into(),
             Command::ToggleLogin => "login".into(),
+            Command::ToggleDockIcon => "dock-icon".into(),
             Command::Quit => "quit".into(),
             Command::SetAbReference => "set-a".into(),
             Command::ToggleAb => "compare-ab".into(),
@@ -125,6 +132,7 @@ pub struct MenuState {
     /// The active preset is one of the user's own, which can be renamed and deleted.
     pub can_change_preset: bool,
     pub open_at_login: bool,
+    pub hide_dock_icon: bool,
     /// A is set, so A/B can be switched.
     pub can_compare: bool,
 }
@@ -193,6 +201,7 @@ pub struct AppMenu {
     compare: MenuItem,
     preset_items: PresetItems,
     open_at_login: CheckMenuItem,
+    hide_dock_icon: CheckMenuItem,
     /// Absent only if the menu bar item could not be created.
     tray: Option<Tray>,
     save_preset: MenuItem,
@@ -264,6 +273,8 @@ impl AppMenu {
         let import_preset = item(Command::Preset(PresetAction::Import), "Import…", None);
         let open_at_login =
             CheckMenuItem::with_id(Command::ToggleLogin.id(), "Open at Login", true, false, None);
+        let hide_dock_icon =
+            CheckMenuItem::with_id(Command::ToggleDockIcon.id(), HIDE_DOCK_ICON, true, false, None);
         // A custom Quit so settings are saved and audio is restored before exiting.
         let quit = item(Command::Quit, "Quit EQ", command_key(Code::KeyQ));
         let updates = item(Command::CheckForUpdates, "Check for Updates…", None);
@@ -280,6 +291,7 @@ impl AppMenu {
                 &updates,
                 &separator(),
                 &open_at_login,
+                &hide_dock_icon,
                 &separator(),
                 &PredefinedMenuItem::hide(Some("Hide EQ")),
                 &PredefinedMenuItem::hide_others(None),
@@ -364,6 +376,7 @@ impl AppMenu {
             compare,
             preset_items: PresetItems::default(),
             open_at_login,
+            hide_dock_icon,
             tray: Tray::install()
                 .inspect_err(|error| eprintln!("could not add the menu bar item: {error}"))
                 .ok(),
@@ -374,6 +387,11 @@ impl AppMenu {
             shown: None,
             stale: false,
         })
+    }
+
+    /// Whether EQ can be reached from the menu bar while its window is closed.
+    pub fn has_menu_bar_item(&self) -> bool {
+        self.tray.is_some()
     }
 
     /// Commands chosen from the menu since the last call.
@@ -407,6 +425,7 @@ impl AppMenu {
         self.per_device.set_checked(state.per_device);
         self.preset_items.check(state.active_preset);
         self.open_at_login.set_checked(state.open_at_login);
+        self.hide_dock_icon.set_checked(state.hide_dock_icon);
         self.compare.set_enabled(state.can_compare);
         self.save_preset.set_enabled(state.can_save_preset);
         self.rename_preset.set_enabled(state.can_change_preset);
