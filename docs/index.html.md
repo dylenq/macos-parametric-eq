@@ -8,7 +8,7 @@ A free, open-source EQ for every sound your Mac plays: music, browsers, games an
 
 [Download EQ.zip](https://github.com/dylenq/macos-parametric-eq/releases/latest/download/EQ.zip)
 
-Version 0.7.3 · macOS 14.2 or later · universal build, developed on Apple silicon · [Release notes and checksum](https://github.com/dylenq/macos-parametric-eq/releases/latest) · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
+Version 0.8.0 · macOS 14.2 or later · universal build, developed on Apple silicon · [Release notes and checksum](https://github.com/dylenq/macos-parametric-eq/releases/latest) · [Source on GitHub](https://github.com/dylenq/macos-parametric-eq)
 
 Or with Homebrew: `brew install --cask dylenq/tap/eq`
 
@@ -68,7 +68,7 @@ A built-in limiter keeps heavy boosts from distorting. On by default.
 
 ### Lives in the menu bar
 
-Close the window and the EQ keeps running. Switch presets or bypass from the menu bar, and open at login.
+Close the window and the EQ keeps running. Switch presets or bypass from the menu bar, open at login, and hide the Dock icon while the window is closed.
 
 ### Private
 
